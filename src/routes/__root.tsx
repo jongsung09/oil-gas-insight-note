@@ -77,14 +77,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Plant Memo · Oil & Gas 협업 메모" },
+      { name: "description", content: "Oil & Gas 플랜트 산업 종사자를 위한 협업 메모장. 단어만 입력하면 최근 1개월 실제 진행 중인 프로젝트 동향을 요약합니다." },
+      { property: "og:title", content: "Plant Memo · Oil & Gas 협업 메모" },
+      { property: "og:description", content: "메모에 단어를 넣으면 최근 1개월 Oil & Gas 플랜트 실사례를 요약해 보여주는 협업 메모장." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
