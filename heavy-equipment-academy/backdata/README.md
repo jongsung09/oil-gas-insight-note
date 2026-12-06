@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | 1 Whimsical | `01_whimsical` | – | 구성도 캡처 | 포함 (원본 링크는 사용자 제공) |
 | 2 Genspark | `02_genspark` | `aggregate_candidates.py` | 설계 문서 3종, 후보표 엑셀 | 코드·문서·엑셀 포함, 실제 표로 실행 확인 / 엑셀 원본 포함 |
-| 3 직접 확인 + Claude | `03_직접확인` | `reconcile_summary.py` | – | 코드 포함, 후보표 18행으로 대조 실행 / **확인 기록은 사용자 제공** |
+| 3 직접 확인 + Claude | `03_직접확인` | `compare_quota_sheet.py`, `reconcile_summary.py` | 직접 확인 사진 7장, 대조표 | 코드 포함, 후보표로 대조 실행 / 확인 기준·전체 건수 기록은 사용자 제공 |
 | 4 점검 코드 | `04_점검코드` | 노트북 01·02 | – | **사용자 제공** |
 | 5 Gemini | `05_gemini` | `check_originals.py` | 요청·응답 기록, 배경 원본 사본 6장 | 포함 / **장비 원본 5장 파일은 사용자 제공**(대화 첨부로는 확인, 저장 불가) |
 | 6 영상처리 | `06_영상처리` | `asset_processing.py`/`.ipynb`, `verify_outputs.py` | 결과 WebP 11개, 크기 표 | 포함, 실측 대조 통과 |
