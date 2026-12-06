@@ -195,16 +195,18 @@ appx("첨부 2-1. Genspark 프롬프트","Genspark","스텝 2 · 사진 후보 �
 appx("첨부 2-2. 후보표와 직접 집계","Genspark + Python","스텝 2 · 결과 xlsx와 집계",
  ["요청 40건 중 실제 18건 확보 (22건 부족)","xlsx는 후보목록, 수집규칙·쿼터점검, 미확보_메모 3시트","aggregate_candidates.py로 라이선스·시점·URL 중복을 직접 집계","집계 결과: 라이선스 합계가 에이전트 표기(22)와 달라 직접 집계값(18) 사용"],
  "c2_table","백데이터 02_genspark/ 후보표와 aggregate_candidates.py 실행 결과");
+appx("첨부 2-3. 집계 코드","Python (aggregate_candidates.py)","스텝 2 · 후보표 직접 집계 코드",["CSV/XLSX에서 머리글 행을 찾아 라이선스·시점·주소 열을 키워드로 인식","라이선스별·시점별 개수, NC/ND 조건 행, 주소 중복을 집계","--selftest는 코드 확인용 가짜 표(실제 후보표 아님)"],"c2_code","백데이터 02_genspark/aggregate_candidates.py (집계 부분 발췌)");
 appx("첨부 2-3. 설계 문서 3종","Genspark","스텝 2 · 설계 문서",
  ["문서 3종: 역할·인수인계 절차(Agent Roles), Claude 개발 마스터 프롬프트, 진행·QA 기준(Progression & QA)","이후 Gemini 요청과 Claude Code 구현의 입력 자료","마크다운 파일로 보관"],
  "c2_docs","백데이터 02_genspark/설계문서_3종/");
 // 3
-appx("첨부 3-1. 직접 확인 사진","직접 확인 + Claude","스텝 3 · 후보 대조",
- ["후보표 URL을 열어 사진 7장을 직접 저장","후보 번호와 사진을 글씨 또는 특징으로 대조","캡처 표기: 5·6·10번은 글씨로 확인, 7·8·9·11번은 특징으로 추정 (확인 대기)","Claude로 대조표를 만들고 불일치를 점검"],
+appx("첨부 3-1. 직접 확인 사진","직접 확인 + Claude","스텝 3 · 사진 확인",
+ ["사용자가 보낸 직접 확인 사진 10장: 장비 5종 x 2장","굴착기 2장은 처음 7장 중 글씨로 후보표와 확인된 것만 남김","나머지 8장은 후보표 밖 사진, 출처·라이선스 미확인","Claude로 글씨·형태를 대조해 대조표 작성"],
  "c3_photos","백데이터 03_직접확인/직접확인_사진/");
 appx("첨부 3-2. 대조표와 불일치","Python (compare_quota_sheet.py)","스텝 3 · 쿼터 시트 대조",
  ["쿼터 시트 값은 프롬프트의 목표치임을 확인","실제 불일치는 라이선스 집계(22 대 18)뿐","reconcile_summary.py로 요약 재계산"],
  "c3_compare","백데이터 03_직접확인/ 대조표와 스크립트");
+appx("첨부 3-3. 대조 코드","Python (compare_quota_sheet.py)","스텝 3 · 점검 시트 대조 코드",["엑셀의 쿼터·라이선스 수치와 실제 후보목록 행을 다시 집계해 비교","불일치가 있으면 종료 코드 1로 알림","쿼터 값은 프롬프트의 목표치로 보고 결과로 취급하지 않음"],"c3_code","백데이터 03_직접확인/compare_quota_sheet.py (앞부분)");
 // 4 자리표시
 s=pres.addSlide({masterName:"APPX"}); s.addText("첨부 4. Python 점검 노트북 01·02",{placeholder:"title"});
 s.addText("Python (Jupyter)",F({x:.4,y:1.15,w:4.0,h:.38,fontSize:13,bold:true,color:C.background1,fill:{color:C.accent3},align:"center",valign:"middle"}));
@@ -230,6 +232,7 @@ appx("첨부 6-1. 영상 처리 코드","Python (Pillow, numpy, scipy)","스텝 
 appx("첨부 6-2. 가공 결과 검증","Python (verify_outputs.py)","스텝 6 · 결과 확인",
  ["출력 11개 파일의 크기, 모드, 용량을 표와 대조","장비 22~36KB, 배경 72~105KB 실측","표와 다른 행 0건"],
  "c6_table","백데이터 06_영상처리/가공결과_표.csv, verify_outputs.py 실행");
+appx("첨부 6-3. 검증 코드","Python (verify_outputs.py)","스텝 6 · 결과 검증 코드",["가공 결과 파일의 크기·모드·용량을 읽어 가공결과_표.csv와 대조","장비 5종·배경 6장 개수와 용량 범위를 함께 확인"],"c6_verify","백데이터 06_영상처리/verify_outputs.py");
 // 7
 appx("첨부 7. 게임 화면","Claude Code (바이브 코딩)","스텝 7 · 게임 구현",
  ["Gemini 초안 이미지와 설계 문서를 입력으로 대화하며 게임을 반복 수정","장비 맞히기, 힌트와 다시 하기, 안전 행동, 진행 저장, 모험 지도, 보호자 화면","게임은 클로드 아티팩트 링크로 제출, HTML은 보관용 사본"],
@@ -242,6 +245,7 @@ appx("첨부 8. 자동 시험","Node.js 시험, Python unittest, Playwright","�
 appx("첨부 9-1. 평가·분석 도구","Python, Node.js","스텝 9 · 기록 분석",
  ["게임 안에서 시험 플레이 기록(feedback)을 CSV로 내보내는 기능","feedback_analysis.py(및 노트북)로 기록 집계","실제 아이 데이터는 없어 시험 플레이 기록으로만 동작 확인"],
  "c9_analysis","백데이터 09_평가분석/analysis/");
+appx("첨부 9-3. 분석 코드","Python (feedback_analysis.py)","스텝 9 · 분석 스크립트",["기록 CSV(ts, session_id, type, stage_id 등)를 읽어 단계별 집계","--synthetic 옵션은 가짜 데이터로 코드만 확인","실제 아이 데이터는 없음"],"c9_code","백데이터 09_평가분석/analysis/feedback_analysis.py (앞부분)");
 appx("첨부 9-2. 기록 CSV","Node.js (feedback.js)","스텝 9 · 내보낸 CSV",
  ["시험 플레이 CSV 형식과 열 구성","feedback_analysis.py의 입력으로 사용"],
  "c9_csv","백데이터 09_평가분석/시험플레이_feedback.csv");
@@ -249,5 +253,6 @@ appx("첨부 9-2. 기록 CSV","Node.js (feedback.js)","스텝 9 · 내보낸 CSV
 appx("첨부 10. 전체 실행과 배포","Python (run_all.py), 클로드 아티팩트","스텝 10 · 빌드와 배포",
  ["run_all.py로 백데이터 전체 점검 10개 항목 실행","SHA256SUMS.txt로 파일 변조 여부 확인","게임 링크: claude.ai/artifact/J2AV9NBadt1GepkeeNTR26 (열람 권한 확인 필요)","아티팩트 열람 화면 캡처는 사용자 제공 대기"],
  "c10_runall","백데이터 run_all.py 실행 결과와 실행결과_요약.txt");
+appx("첨부 10-2. 전체 실행 코드","Python (run_all.py)","스텝 10 · 실행기",["항목별 명령을 차례로 실행하고 통과·실패를 표시","점검 시트 대조는 불일치 확인이 목적이라 종료 코드 1을 정상으로 처리","결과를 실행결과_요약.txt로 저장"],"c10_code","백데이터 run_all.py");
 
 pres.writeFile({fileName:"FINAL_REPORT.pptx"}).then(()=>applyTheme("FINAL_REPORT.pptx",THEME)).then(()=>console.log("ok"));

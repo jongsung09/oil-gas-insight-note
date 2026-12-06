@@ -1,8 +1,11 @@
-﻿사진 파일,후보표 번호,사진 제목(후보표),작가,라이선스,후보표의 시점/거리/배경,사진에서 확인한 것,대응 근거 수준
-후보11.jpg,11,FEMA - 33070 - Work progresses on the group housing site in Kansas,Greg Henshall,Public domain,정면 비스듬히 / 멂 / 흙 공사장,"장비 측면의 VOLVO·KOMATSU 글씨, 뒤쪽 DEERE 덤프 작업 장면, 먼 거리 흙 공사장",특징으로 추정(후보표 제목·설명과 장면이 맞음)
-후보05.jpg,5,Mobilbagger SCHAEFF HML 42,High Contrast,CC BY 3.0 de,정면 비스듬히 / 가까움 / 포장도로,"차체 'HML 42' 글씨, 고무 타이어 주행부, 앞쪽 도저 블레이드, 밀폐 운전실",글씨로 확인(제목의 HML 42)
-후보06.jpg,6,2014 tram tracks replacement in Tallinn 099,Dmitry G,Public domain,옆모습 / 가까움 / 건물 공사 현장,"붐에 JCB 표기, 뒤 건물 간판 'PÄRNU MNT. 80'(탈린), 크롤러, 굴착 버킷","글씨로 확인(JCB, 탈린 주소)"
-후보07.jpg,7,2015 tram tracks replacement in Tallinn 015,Dmitry G,Public domain,옆모습 / 가까움 / 흙 공사장,"청록색 붐·상부체, 크롤러 하부, 흙더미 옆 대기(차체에 SK210 표기)",특징으로 추정(후보표 설명의 청록색·흙더미와 일치)
-후보08.jpg,8,Civic Center Station Denver demo enclosure 3,Xnatedawgx,CC BY-SA 4.0,정면 비스듬히 / 가까움 / 건물 공사 현장,"노란 곡선 붐, 집게(thumb) 부착 버킷, 크롤러, 뒤 고층 건물(MWH 간판)",특징으로 추정(후보표 설명의 곡선 붐·집게와 일치)
-후보09.jpg,9,Excavator and Stone,Barbara-Ingeborg,CC BY-SA 4.0,옆모습 / 가까움 / 채석장,"대형 프론트 셔블 버킷, 노랑·흰색 차체, 금속 크롤러, 앞의 둥근 돌",특징으로 추정(제목 'Stone'과 돌 구형물)
-후보10.jpg,10,"Expansion of Eglinton TTC Station, 2017 07 10 -d",booledozer,CC0,뒤쪽 비스듬히 / 가까움 / 건물 공사 현장,"차체 뒤 'DEERE' 표기와 노란 카운터웨이트, 분리된 버킷, 크롤러","글씨로 확인(DEERE, 뒤쪽 시점)"
+﻿사진 파일,장비 종류,후보표 번호,사진 제목(후보표),작가,라이선스,사진에서 확인한 것,확인 근거 수준
+굴착기_1.jpg,굴착기,5,Mobilbagger SCHAEFF HML 42,High Contrast,CC BY 3.0 de,"차체 'HML 42' 글씨, 고무 타이어 주행부, 앞쪽 도저 블레이드, 밀폐 운전실",글씨로 확인(제목의 HML 42)
+굴착기_2.jpg,굴착기,6,2014 tram tracks replacement in Tallinn 099,Dmitry G,Public domain,"붐에 JCB 표기, 뒤 건물 간판 'PÄRNU MNT. 80'(탈린), 크롤러, 굴착 버킷","글씨로 확인(JCB, 탈린 주소)"
+덤프트럭_1.jpg,덤프트럭,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"'NORD-VERK' 글씨, 번호판 GAZ 974, 노란 운전실·넓은 적재함, 큰 타이어",글씨로 확인(NORD-VERK)
+덤프트럭_2.jpg,덤프트럭,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"흰 운전실, 검정 적재함에 'PIONEER' 글씨, 문에 'Pioneer Sand Company', 번호 501",글씨로 확인(PIONEER)
+불도저_1.jpg,불도저,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"차체 'CAT'·'D6N' 표기, 앞쪽 블레이드, 궤도, 해변",글씨로 확인(CAT D6N)
+불도저_2.jpg,불도저,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"'KOMATSU'·'D275AX' 표기, 큰 블레이드로 돌무더기를 미는 장면, 궤도",글씨로 확인(KOMATSU D275AX)
+이동식크레인_1.jpg,이동식 크레인,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"청록색 긴 붐, 후크·와이어, 4개의 받침(아웃리거), 궤도형 소형 크레인, 'mfg' 글씨",형태로 확인(모델명은 판독 안 함)
+이동식크레인_2.jpg,이동식 크레인,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"주황색 격자 붐, 바퀴 3축, 'SANY'·'SAC600E' 표기",글씨로 확인(SANY SAC600E)
+휠로더_1.jpg,휠로더,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"정면, 앞쪽 큰 버킷, 큰 고무 바퀴(진흙), 운전실. 제조사 글씨는 판독 안 됨",형태로 확인(제조사 미확인)
+휠로더_2.jpg,휠로더,후보표 외(사용자 제공),—,—,사용자 제공(출처·라이선스 미확인),"'DEERE'·'JOHN DEERE' 글씨, 큰 바퀴 4개, 앞에 일반 버킷이 아닌 'TINK' 부착 장치","글씨로 확인(DEERE, 부착물은 버킷 아님)"

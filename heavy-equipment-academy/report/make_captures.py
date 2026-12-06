@@ -47,8 +47,9 @@ cr = list(csv.DictReader(open(P("03_직접확인", "직접확인_대조표.csv")
 imgs = ""
 for r in cr:
     p = os.path.abspath(P("03_직접확인", "직접확인_사진", r["사진 파일"]))
-    imgs += f"<div style='width:33.3%;box-sizing:border-box;padding:4px'><img src='file://{p}' style='width:100%;height:150px;object-fit:cover'><div style='font-size:12px;padding:3px 0'><b>후보{int(r['후보표 번호']):02d}</b> · {esc(r['대응 근거 수준'].split('(')[0])}</div></div>"
-pages["c3_photos"] = card("03_직접확인/직접확인_사진 (7장) — 후보 번호와 대응", f"<div style='display:flex;flex-wrap:wrap;padding:8px'>{imgs}</div>", 14, 12, 1000)
+    lv = r['확인 근거 수준'].split('(')[0]
+    imgs += f"<div style='width:20%;box-sizing:border-box;padding:4px'><img src='file://{p}' style='width:100%;height:120px;object-fit:cover'><div style='font-size:12px;padding:3px 0'><b>{esc(r['사진 파일'][:-4])}</b><br>{esc(lv)}</div></div>"
+pages["c3_photos"] = card("03_직접확인/직접확인_사진 (10장, 장비 5종 x 2) — 대조표 기준", f"<div style='display:flex;flex-wrap:wrap;padding:8px'>{imgs}</div>", 14, 12, 1000)
 cmp_out = run([sys.executable, "03_직접확인/compare_quota_sheet.py", "02_genspark/유압굴착기_사진후보_18장.xlsx"], BD)
 pages["c3_compare"] = term("$ python3 compare_quota_sheet.py 유압굴착기_사진후보_18장.xlsx", cmp_out, 14, 900)
 # 5 Gemini
@@ -79,6 +80,13 @@ head = "\n".join(open(P("09_평가분석", "시험플레이_feedback.csv"), enco
 pages["c9_csv"] = term("09_평가분석/시험플레이_feedback.csv  (시험 플레이 기록 앞부분, 실제 아이 데이터 아님)", head, 11.5, 1100)
 # 10 run_all
 pages["c10_runall"] = term("backdata/실행결과_요약.txt  (python3 run_all.py)", open(P("실행결과_요약.txt"), encoding="utf-8").read(), 12.5, 1000)
+
+def src(rel, a, b): return "".join(open(P(*rel.split("/")), encoding="utf-8").read().splitlines(True)[a:b])
+pages["c2_code"] = term("02_genspark/aggregate_candidates.py  (집계 부분 발췌)", src("02_genspark/aggregate_candidates.py", 29, 66), 11.5, 1000)
+pages["c3_code"] = term("03_직접확인/compare_quota_sheet.py", src("03_직접확인/compare_quota_sheet.py", 0, 42), 11.5, 1000)
+pages["c6_verify"] = term("06_영상처리/verify_outputs.py", src("06_영상처리/verify_outputs.py", 0, 33), 12.5, 1000)
+pages["c9_code"] = term("09_평가분석/analysis/feedback_analysis.py  (앞부분 발췌)", src("09_평가분석/analysis/feedback_analysis.py", 0, 40), 11.5, 1000)
+pages["c10_code"] = term("run_all.py", src("run_all.py", 0, 31), 12, 1000)
 json.dump(list(pages), open(os.path.join(OUT, "pages.json"), "w"))
 for k, v in pages.items():
     open(os.path.join(OUT, k + ".html"), "w", encoding="utf-8").write(v)
