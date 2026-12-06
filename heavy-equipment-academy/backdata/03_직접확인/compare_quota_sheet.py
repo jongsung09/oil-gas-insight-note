@@ -2,7 +2,8 @@
 입력: Genspark 후보표 xlsx (시트1 = 후보목록, 시트2 = 수집규칙·쿼터점검)
 사용: python3 compare_quota_sheet.py ../02_genspark/유압굴착기_사진후보_18장.xlsx
 대조 항목: 확보 장수, 라이선스별 채택 수량, 시점별 장수
-※ 시트2의 '시점' 줄(예: 위에서 내려다봄 5)이 목표 수량인지 실제 수량인지는 시트에 적혀 있지 않다. 표시된 값 그대로 비교하고, 해석은 사람이 한다.
+해석: 시트2의 '다양성 쿼터' 값(시점 5·5·5·5, 거리 10·10, 확보 장수 40 등)은 프롬프트가 요구한 최소·목표 값과 같아 '결과'가 아니라 '목표'로 본다
+(02_genspark/프롬프트_원문.md). 그래서 목표와의 차이는 '참고'로만 출력하고, 실제 수량으로 적힌 '라이선스별 채택 수량'만 표와 대조해 불일치로 센다.
 """
 import sys, os
 import openpyxl
@@ -43,12 +44,14 @@ def main(path):
         nonlocal bad
         ok = a == b; bad += 0 if ok else 1
         print(("일치  " if ok else "불일치"), f"{label}: 시트 {a} / 실제 표 {b}")
-    cmp("확보 장수", sh["total"], act["총 행 수"])
+    print("[참고] 목표값으로 보이는 항목(프롬프트의 최소 쿼터와 같음) 대 실제 표")
+    print(f"  확보 장수: 목표 {sh['total']} / 실제 {act['총 행 수']}")
+    for k in sorted(set(sh["view"]) | set(act["시점별"])):
+        print(f"  시점 {k}: 목표 {sh['view'].get(k, 0)} / 실제 {act['시점별'].get(k, 0)}")
+    print("[대조] 실제 수량으로 적힌 라이선스별 채택 수량 대 실제 표")
     for k in sorted(set(sh["lic"]) | set(act["라이선스별"])):
         cmp("라이선스 " + k, sh["lic"].get(k, 0), act["라이선스별"].get(k, 0))
     print("  (라이선스 시트 합계", sum(sh["lic"].values()), "/ 표 행 수", act["총 행 수"], ")")
-    for k in sorted(set(sh["view"]) | set(act["시점별"])):
-        cmp("시점 " + k, sh["view"].get(k, 0), act["시점별"].get(k, 0))
     print(f"불일치 {bad}건")
     return 1 if bad else 0
 

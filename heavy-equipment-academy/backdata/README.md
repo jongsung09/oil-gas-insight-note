@@ -27,7 +27,7 @@ python3 run_all.py        # 필요: Python 3.9+, pillow, numpy, scipy, pandas (n
 | 장비 22~36KB, 배경 72~105KB | `06_영상처리/verify_outputs.py` 가 결과 WebP를 직접 측정 | 재현됨 |
 | 평가·분석 시험 JS 15, Python 8 | `09_평가분석/test`, `run_all.py` | 재현됨 |
 | 브라우저 시험 7, 오프라인 실사용 | `08_시험기록` 로그·CSV | 기록만 포함(헤드리스 크롬, 재실행은 `submission/08_평가분석_키트`) |
-| 굴착기 후보 18건, NC·ND 0건, 점검 시트 40·22 vs 실제 18 | `02_genspark/유압굴착기_사진후보_18장.xlsx` + `aggregate_candidates.py`, `03_직접확인/compare_quota_sheet.py` | 18행·라이선스·시점 분포·NC/ND 0 재현됨. 같은 엑셀의 점검 시트(확보 40, 라이선스 합계 22)는 실제 표와 불일치 |
+| 굴착기 후보 18건, NC·ND 0건, 점검 시트 라이선스 합계 22 vs 실제 18 | `02_genspark/유압굴착기_사진후보_18장.xlsx` + `aggregate_candidates.py`, `03_직접확인/compare_quota_sheet.py` | 18행·라이선스·시점 분포·NC/ND 0 재현됨. 같은 엑셀의 라이선스 집계(합계 22)는 실제 표(18)와 불일치, 쿼터 수치(40 등)는 목표값 |
 | 설계 문서 3종 → 장비·미술 방향 | `02_genspark/설계문서_3종`, `05_gemini/Gemini_요청과_응답.md` | 포함 |
 
 ## 정직한 한계

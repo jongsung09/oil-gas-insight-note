@@ -69,7 +69,7 @@ const cw=2.1,gp=.2;
 [["1","Whimsical","기능·화면 아이디어를 구성도로 정리"],["2","Genspark","사진 후보 검색과 게임 설계 문서 3종 작성"],["3","직접 확인 + Claude","못 찾은 항목을 보완하고 함께 검토"],["4","Python 점검 코드","라이선스·중복 점검 노트북 작성"]].forEach((a,i)=>card(s,.5+i*(cw+gp),1.25,cw,2.0,a[0],a[1],a[2],[C.accent2,C.accent2,C.accent2,C.accent5][i]));
 s.addShape(pres.ShapeType.roundRect,{x:.5,y:3.5,w:9,h:1.45,fill:{color:C.text1},line:{color:C.text1},rectRadius:.1,objectName:"발견 상자"});
 s.addText("18건",F({x:.75,y:3.6,w:1.7,h:1.25,fontSize:40,bold:true,color:C.accent4,valign:"middle",align:"center"}));
-s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건)",options:{bold:true,breakLine:true}},{text:"같은 엑셀의 점검 시트는 확보 40장·라이선스 합계 22건이라 했지만 실제 표는 18행이었습니다. 요약이 아니라 표를 직접 집계해 코드로 재계산했습니다."}],F({x:2.6,y:3.65,w:6.7,h:1.15,fontSize:14,color:C.background1,valign:"middle"}));
+s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건)",options:{bold:true,breakLine:true}},{text:"요청은 40장, 실제 확보는 18장(부족 22장)이라고 파일이 밝혔습니다. 다만 같은 파일의 라이선스 집계는 합계 22건으로 실제 표(18행)와 달라, 표를 직접 집계해 코드로 재계산했습니다."}],F({x:2.6,y:3.65,w:6.7,h:1.15,fontSize:14,color:C.background1,valign:"middle"}));
 s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했습니다. 실제 후보표에 대한 실행 결과는 아직 없습니다.");
 // 5 B
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
@@ -130,7 +130,7 @@ s.addNotes("게임의 원래 소스는 보유하지 않아 제출하지 않습�
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("한계와 AI 활용 표기",{placeholder:"title"});
 s.addText([
  {text:"사진은 굴착기 1종 18건뿐, 원본 대조·CLIP 확인은 실행 결과 없음",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
- {text:"에이전트 요약 숫자가 실제 표와 달라 표를 직접 집계",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
+ {text:"에이전트의 라이선스 집계가 실제 표와 달라 표를 직접 집계",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
  {text:"시험은 헤드리스 브라우저, 실제 기기·아이 사용은 미확인",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
  {text:"평가 기능은 기반과 도구까지, 해석은 실제 데이터 이후",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
  {text:"게임 원 소스는 보유하지 않아 아티팩트로 제출",options:{bullet:true}}],F({x:.5,y:1.25,w:4.6,h:3.7,fontSize:14,color:C.text2}));
