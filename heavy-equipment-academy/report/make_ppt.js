@@ -164,4 +164,90 @@ s.addTable([[hd("장비"),hd("Gemini가 확인한 특징"),hd("아이 맞춤 역
  {x:.5,y:1.75,w:9,colW:[1.9,3.5,3.6],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle"});
 s.addText("배경은 \"공사현장·플랜트 등 5개\"를 요청해 미션 5구역 테마 + 종합 현장 1장, 배경 6장 사용",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
 s.addNotes("Gemini 응답은 설계 문서의 장비 5종과 특징을 확인해 준 내용입니다. 이미지 프롬프트와 배경 요청은 보고서 부록 B에 있습니다.");
+
+// ===== 첨부: 스텝별 도구와 백데이터 캡처 =====
+const DIMS=require("./dims.json");
+function fit(k,bw,bh){const [w,h]=DIMS[k];const r=Math.min(bw/w,bh/h);return {w:w*r,h:h*r};}
+function appx(title,tool,step,bullets,img,cap,box){
+ const sl=pres.addSlide({masterName:"APPX"}); sl.addText(title,{placeholder:"title"});
+ sl.addText(tool,F({x:.4,y:1.15,w:4.0,h:.38,fontSize:13,bold:true,color:C.background1,fill:{color:C.accent3},align:"center",valign:"middle"}));
+ sl.addText(step,F({x:.4,y:1.58,w:4.0,h:.28,fontSize:11,color:C.accent5,bold:true}));
+ sl.addText(bullets.map((t,j)=>({text:t,options:{bullet:true,breakLine:j<bullets.length-1,paraSpaceAfter:5}})),F({x:.4,y:1.9,w:4.0,h:3.1,fontSize:11.5,color:C.text2,valign:"top"}));
+ const b=box||{w:5.0,h:3.65};const d=fit(img,b.w,b.h);
+ const ix=4.6+(5.0-d.w)/2, iy=1.15+(3.65-d.h)/2;
+ sl.addImage({path:"cap/"+img+".png",x:ix,y:iy,w:d.w,h:d.h,altText:cap,objectName:cap});
+ sl.addText(cap,F({x:4.6,y:4.9,w:5.0,h:.45,fontSize:9.5,color:C.accent5,valign:"top"}));
+ return sl;}
+s=pres.addSlide({masterName:"DARK"}); s.addText("첨부",{placeholder:"title"});
+s.addText("스텝별 도구 구성과 백데이터 캡처\n좌: 도구와 기능 구성 / 우: 백데이터 파일·실행 결과를 그대로 옮긴 화면",F({x:.8,y:3.2,w:8.4,h:1,fontSize:16,color:C.background1}));
+s.addNotes("각 캡처는 BackData 폴더의 실제 파일 내용 또는 실제 실행 출력을 화면으로 옮긴 것입니다.");
+// 1
+s=pres.addSlide({masterName:"APPX"}); s.addText("첨부 1. Whimsical",{placeholder:"title"});
+s.addText("Whimsical",F({x:.4,y:1.15,w:4.0,h:.38,fontSize:13,bold:true,color:C.background1,fill:{color:C.accent3},align:"center",valign:"middle"}));
+s.addText("스텝 1 · 기능 구성도",F({x:.4,y:1.58,w:4.0,h:.28,fontSize:11,color:C.accent5,bold:true}));
+s.addText(["게임에 필요한 화면과 기능을 한 장의 흐름도로 정리","장비 이름 맞히기, 안전 행동, 진행 저장, 보호자 화면 등 범위 구분","여기서 정한 범위가 이후 Genspark 설계 문서의 기준","이번 구현 범위 밖(사진 인식, 관리자, 로그인)도 같이 표시"].map((t,j,a)=>({text:t,options:{bullet:true,breakLine:j<a.length-1,paraSpaceAfter:5}})),F({x:.4,y:1.9,w:4.0,h:3.1,fontSize:11.5,color:C.text2,valign:"top"}));
+{const d=fit("whimsical",2.0,3.7);s.addImage({path:"whimsical.png",x:4.6+(5-d.w)/2,y:1.15,w:d.w,h:d.h,altText:"Whimsical 구성도",objectName:"Whimsical 구성도"});}
+s.addText("백데이터 01_whimsical/whimsical_구성도.png",F({x:4.6,y:4.9,w:5,h:.4,fontSize:9.5,color:C.accent5,valign:"top"}));
+// 2
+appx("첨부 2-1. Genspark 프롬프트","Genspark","스텝 2 · 사진 후보 검색",
+ ["장비, 정의, 수집 쿼터, 12열 출력 형식을 정해 요청","라이선스는 NC·ND 제외, 상업 이용 가능한 것만 요구","마지막에 '엑셀로 정리' 요청해 xlsx를 받음","P0 공통 규칙 원문은 사용자 제공 대기 (프롬프트에 자리표시자)"],
+ "c2_prompt","백데이터 02_genspark/프롬프트_원문.md");
+appx("첨부 2-2. 후보표와 직접 집계","Genspark + Python","스텝 2 · 결과 xlsx와 집계",
+ ["요청 40건 중 실제 18건 확보 (22건 부족)","xlsx는 후보목록, 수집규칙·쿼터점검, 미확보_메모 3시트","aggregate_candidates.py로 라이선스·시점·URL 중복을 직접 집계","집계 결과: 라이선스 합계가 에이전트 표기(22)와 달라 직접 집계값(18) 사용"],
+ "c2_table","백데이터 02_genspark/ 후보표와 aggregate_candidates.py 실행 결과");
+appx("첨부 2-3. 설계 문서 3종","Genspark","스텝 2 · 설계 문서",
+ ["문서 3종: 역할·인수인계 절차(Agent Roles), Claude 개발 마스터 프롬프트, 진행·QA 기준(Progression & QA)","이후 Gemini 요청과 Claude Code 구현의 입력 자료","마크다운 파일로 보관"],
+ "c2_docs","백데이터 02_genspark/설계문서_3종/");
+// 3
+appx("첨부 3-1. 직접 확인 사진","직접 확인 + Claude","스텝 3 · 후보 대조",
+ ["후보표 URL을 열어 사진 7장을 직접 저장","후보 번호와 사진을 글씨 또는 특징으로 대조","캡처 표기: 5·6·10번은 글씨로 확인, 7·8·9·11번은 특징으로 추정 (확인 대기)","Claude로 대조표를 만들고 불일치를 점검"],
+ "c3_photos","백데이터 03_직접확인/직접확인_사진/");
+appx("첨부 3-2. 대조표와 불일치","Python (compare_quota_sheet.py)","스텝 3 · 쿼터 시트 대조",
+ ["쿼터 시트 값은 프롬프트의 목표치임을 확인","실제 불일치는 라이선스 집계(22 대 18)뿐","reconcile_summary.py로 요약 재계산"],
+ "c3_compare","백데이터 03_직접확인/ 대조표와 스크립트");
+// 4 자리표시
+s=pres.addSlide({masterName:"APPX"}); s.addText("첨부 4. Python 점검 노트북 01·02",{placeholder:"title"});
+s.addText("Python (Jupyter)",F({x:.4,y:1.15,w:4.0,h:.38,fontSize:13,bold:true,color:C.background1,fill:{color:C.accent3},align:"center",valign:"middle"}));
+s.addText("스텝 4 · 후보 점검",F({x:.4,y:1.58,w:4.0,h:.28,fontSize:11,color:C.accent5,bold:true}));
+s.addText(["노트북 01·02로 후보표를 점검 (모의 시험 기준)","실행 화면은 사용자 제공 자료로 대체 예정"].map((t,j,a)=>({text:t,options:{bullet:true,breakLine:j<a.length-1,paraSpaceAfter:5}})),F({x:.4,y:1.9,w:4.0,h:3.1,fontSize:11.5,color:C.text2,valign:"top"}));
+s.addShape(pres.ShapeType.rect,{x:4.6,y:1.15,w:5.0,h:3.65,fill:{color:"FFFFFF",transparency:35},line:{color:C.accent5,width:1.25,dashType:"dash"}});
+s.addText("[ 노트북 01·02 실행 화면 캡처 삽입 위치 ]",F({x:4.6,y:2.7,w:5.0,h:.6,fontSize:13,color:C.accent5,align:"center"}));
+s.addText("백데이터 04_점검코드/ (README만 포함)",F({x:4.6,y:4.9,w:5,h:.4,fontSize:9.5,color:C.accent5,valign:"top"}));
+// 5
+appx("첨부 5-1. Gemini 요청과 응답","Gemini","스텝 5 · 장비 확인과 이미지 요청",
+ ["설계 문서 3종을 올리고 장비 확인과 캐릭터 기반 사진 작성 요청","장비 5종(굴착기, 불도저, 휠로더, 덤프트럭, 이동식 크레인) 특징 확인","배경은 미션 5구역 테마로 요청해 6장 생성","대화 기록은 사용자 제공"],
+ "c5_text","백데이터 05_gemini/Gemini_요청과_응답.md");
+appx("첨부 5-2. 생성 배경 6장","Gemini","스텝 5 · 배경 이미지",
+ ["미션 5구역(터파기, 길 만들기, 운반, 플랜트 인양, 정비 차고) 테마 5장","종합 현장 1장 추가해 총 6장","대화창에서 저장한 WebP 사본을 원본으로 보관"],
+ "c5_bg","백데이터 05_gemini/원본_배경6/",{w:5.0,h:3.65});
+appx("첨부 5-3. 장비 캐릭터 5종","Gemini + Python","스텝 5·6 · 장비 이미지",
+ ["Gemini가 만든 캐릭터 5종을 가공해 560x560 투명 배경 WebP로 변환","원본 이미지 파일은 저장되지 않아 가공 결과만 보관","원본 파일은 사용자 제공 대기"],
+ "c5_eq","백데이터 06_영상처리/장비5_가공결과_모음.png");
+// 6
+appx("첨부 6-1. 영상 처리 코드","Python (Pillow, numpy, scipy)","스텝 6 · asset_processing.py",
+ ["흰 배경 판정: 최솟값 222 이상이고 채도 38 이하","가장자리에서 flood fill, 연결 성분 라벨링으로 닫힌 흰 영역(14000px 이상)은 배경으로 유지","하단 26% 구간에 그림자 보존","장비 560x560 RGBA WebP, 배경 1600px 폭 WebP"],
+ "c6_code","백데이터 06_영상처리/asset_processing.py");
+appx("첨부 6-2. 가공 결과 검증","Python (verify_outputs.py)","스텝 6 · 결과 확인",
+ ["출력 11개 파일의 크기, 모드, 용량을 표와 대조","장비 22~36KB, 배경 72~105KB 실측","표와 다른 행 0건"],
+ "c6_table","백데이터 06_영상처리/가공결과_표.csv, verify_outputs.py 실행");
+// 7
+appx("첨부 7. 게임 화면","Claude Code (바이브 코딩)","스텝 7 · 게임 구현",
+ ["Gemini 초안 이미지와 설계 문서를 입력으로 대화하며 게임을 반복 수정","장비 맞히기, 힌트와 다시 하기, 안전 행동, 진행 저장, 모험 지도, 보호자 화면","게임은 클로드 아티팩트 링크로 제출, HTML은 보관용 사본"],
+ "c7_game","백데이터 07_게임/ 화면 6장 (시작, 지도, 퀴즈, 정답, 배지, 보호자)",{w:5.0,h:3.65});
+// 8
+appx("첨부 8. 자동 시험","Node.js 시험, Python unittest, Playwright","스텝 8 · 시험 기록",
+ ["JS 단위 시험 15개, Python 8개 통과","패치 재생성이 배포 파일과 동일한지 확인","헤드리스 브라우저 시험 3건 PASS (errors [])","실제 기기와 아이 사용은 미확인"],
+ "c8_log","백데이터 08_시험기록/run_checks_로그.txt");
+// 9
+appx("첨부 9-1. 평가·분석 도구","Python, Node.js","스텝 9 · 기록 분석",
+ ["게임 안에서 시험 플레이 기록(feedback)을 CSV로 내보내는 기능","feedback_analysis.py(및 노트북)로 기록 집계","실제 아이 데이터는 없어 시험 플레이 기록으로만 동작 확인"],
+ "c9_analysis","백데이터 09_평가분석/analysis/");
+appx("첨부 9-2. 기록 CSV","Node.js (feedback.js)","스텝 9 · 내보낸 CSV",
+ ["시험 플레이 CSV 형식과 열 구성","feedback_analysis.py의 입력으로 사용"],
+ "c9_csv","백데이터 09_평가분석/시험플레이_feedback.csv");
+// 10
+appx("첨부 10. 전체 실행과 배포","Python (run_all.py), 클로드 아티팩트","스텝 10 · 빌드와 배포",
+ ["run_all.py로 백데이터 전체 점검 10개 항목 실행","SHA256SUMS.txt로 파일 변조 여부 확인","게임 링크: claude.ai/artifact/J2AV9NBadt1GepkeeNTR26 (열람 권한 확인 필요)","아티팩트 열람 화면 캡처는 사용자 제공 대기"],
+ "c10_runall","백데이터 run_all.py 실행 결과와 실행결과_요약.txt");
+
 pres.writeFile({fileName:"FINAL_REPORT.pptx"}).then(()=>applyTheme("FINAL_REPORT.pptx",THEME)).then(()=>console.log("ok"));
