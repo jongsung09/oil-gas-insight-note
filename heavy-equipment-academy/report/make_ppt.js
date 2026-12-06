@@ -53,10 +53,10 @@ s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했�
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
 card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","설계 문서 3종을 주고 장비를 확인시킨 뒤, 3D 카툰풍 캐릭터 이미지 5종(순백 배경)을 생성",C.accent1);
 card(s,.5,3.2,4.4,1.75,"6","Python 영상처리","임계값, flood fill, 연결 성분 라벨링, 그림자 처리로 흰 배경을 투명하게 만들어 WebP로 저장",C.accent1);
-s.addText("약 99%",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.accent1,valign:"middle"}));
-s.addText("장비 그림 용량 감소: 약 3.4~4.4MB에서 22~36KB로",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
+s.addText("22~36KB",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.accent1,valign:"middle"}));
+s.addText("장비 그림 1장 (가공 후 WebP, 560px)",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
 s.addText("72~105KB",F({x:5.3,y:3.25,w:4.2,h:.8,fontSize:36,bold:true,color:C.accent2,valign:"middle"}));
-s.addText("배경 1장 (원본 약 6.1~6.7MB, 1600px)",F({x:5.3,y:4.1,w:4.2,h:.5,fontSize:14,color:C.text2}));
+s.addText("배경 1장 (가공 후 WebP, 1600px)",F({x:5.3,y:4.1,w:4.2,h:.5,fontSize:14,color:C.text2}));
 s.addNotes("가공 중 발견해 보정한 문제 3가지: 굴착기 팔 사이의 닫힌 틈, 바닥 그림자, 크레인 갈고리가 함께 지워진 것. Gemini 프롬프트 원문은 보고서 부록 B에 기입합니다.");
 // 6 C
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("C. 구현·검증 (스텝 7~8)",{placeholder:"title"});
@@ -86,7 +86,7 @@ s.addTable([[hd("항목"),hd("값"),hd("확인 방법")],
  [tc("평가·분석 키트"),tc("JS 15, Python 8, 브라우저 7 통과"),tc("2026-12-06, 새 폴더에서 재확인")],
  [tc("오프라인 실사용"),tc("외부 요청 0건, 기록·CSV·분석 정상"),tc("인터넷 차단 상태 실행")],
  [tc("굴착기 사진 후보"),tc("18건 (NC·ND, URL 중복 0)"),tc("후보표 직접 집계")],
- [tc("장비 그림 용량"),tc("약 99% 감소"),tc("가공 전후 파일 크기")],
+ [tc("가공 결과 용량"),tc("장비 22~36KB, 배경 72~105KB"),tc("제출 WebP 파일 크기 실측")],
  [tc("실제 아이 평가 데이터"),tc("없음"),tc("수집하지 않음")]],
  {x:.5,y:1.3,w:9,colW:[2.6,3.7,2.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle",autoPage:false});
 s.addNotes("수치마다 어떻게 확인했는지 함께 표시했습니다.");
