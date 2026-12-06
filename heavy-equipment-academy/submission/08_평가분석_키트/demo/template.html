@@ -1,0 +1,49 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>평가 입력 시연</title>
+<style>
+body{margin:0;font-family:"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;background:linear-gradient(180deg,#fff8e1,#ffe9b0);color:#1f2a44}
+main{max-width:720px;margin:0 auto;padding:20px}
+.card{background:rgba(255,255,255,.85);border:2px solid #ffc400;border-radius:20px;padding:18px;margin-bottom:16px}
+h1{font-size:24px;margin:0 0 6px}p.note{color:#5b6477;font-size:15px;margin:4px 0}
+button{font:inherit;cursor:pointer}
+.stage-btns button{background:#ff8c1a;color:#fff;border:0;border-radius:14px;padding:12px 18px;margin:4px;font-size:18px;font-weight:700}
+.fb-question{font-size:26px;font-weight:800;text-align:center;margin:6px 0 14px}
+.fb-faces{display:flex;gap:14px;justify-content:center}
+.fb-face{flex:1;max-width:190px;min-height:130px;background:#fff;border:3px solid #ffc400;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px}
+.fb-face:active{transform:scale(.96);background:#fff3c4}
+.fb-emoji{font-size:58px;line-height:1}.fb-cap{font-size:15px;font-weight:700;word-break:keep-all;text-align:center}
+.fb-skip{display:block;margin:14px auto 0;background:none;border:0;color:#5b6477;font-size:16px;text-decoration:underline;min-height:44px}
+.parent{border-color:#2f6fde}.parent button{background:#2f6fde;color:#fff;border:0;border-radius:10px;padding:10px 14px;margin:4px 4px 4px 0;font-size:15px}
+textarea{width:100%;box-sizing:border-box;font:inherit;border-radius:10px;border:2px solid #cfd8ee;padding:8px}
+pre{background:#10192e;color:#cfe0ff;border-radius:10px;padding:10px;max-height:200px;overflow:auto;font-size:12px}
+.thanks{font-size:28px;text-align:center;font-weight:800;padding:20px 0}
+</style></head><body><main>
+<div class="card"><h1>꼬마 중장비 아카데미 · 평가 입력 시연</h1>
+<p class="note">게임에 붙일 평가 화면의 시연입니다. 아래 버튼은 게임의 단계 진행을 흉내 낸 것입니다. 기록은 이 기기에만 저장되고 밖으로 보내지 않습니다.</p>
+<div class="stage-btns"><button id="b-start">게임 시작</button><button id="b-wrong">틀렸어요</button><button id="b-done">단계 끝</button><button id="b-finish">게임 끝</button></div></div>
+<div class="card" id="prompt" aria-live="polite"><p class="note">단계가 끝나면 여기에 표정 질문이 나타납니다.</p></div>
+<div class="card parent"><b>보호자 화면</b> <span class="note">(실제 게임에서는 길게 눌러야 열림)</span>
+<textarea id="comment" rows="2" maxlength="200" placeholder="한 줄 의견 (선택)"></textarea>
+<div><button id="b-comment">의견 저장</button><button id="b-csv">CSV 내려받기</button><button id="b-clear">기록 지우기</button></div>
+<p class="note">기록된 이벤트: <b id="count">0</b>건</p><pre id="log"></pre></div>
+</main>
+<script type="module">
+/*__MODULE__*/
+const fb = createFeedbackStore({ storage: window.localStorage });
+const $ = (id) => document.getElementById(id);
+let stage = 0, wrong = 0, started = 0;
+const refresh = () => { const ev = fb.getEvents(); $("count").textContent = ev.length; $("log").textContent = ev.slice(-8).map((e) => JSON.stringify(e)).join("\n"); };
+const ask = (sid) => renderFacePrompt($("prompt"), {
+  onSelect: (v) => { fb.rateFace(sid, v); $("prompt").innerHTML = '<div class="thanks">고마워요! ⭐</div>'; refresh(); },
+  onSkip: () => { fb.skipFace(sid); $("prompt").innerHTML = '<div class="thanks">다음에 또 만나요!</div>'; refresh(); },
+  speak: (t) => { try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t)); } catch {} },
+});
+$("b-start").onclick = () => { fb.newSession("5-6"); stage = 0; wrong = 0; refresh(); };
+$("b-wrong").onclick = () => { fb.answer("stage" + stage, "q1", false, ++wrong); fb.retry("stage" + stage); refresh(); };
+$("b-done").onclick = () => { const sid = "stage" + stage; fb.completeStage(sid, wrong + 1, 15000); stage++; wrong = 0; ask(sid); refresh(); };
+$("b-finish").onclick = () => { fb.endSession("finish");
+  renderFacePrompt($("prompt"), { question: "또 하고 싶어요?", onSelect: (v) => { fb.rateLike(v === 3 ? 1 : 0); $("prompt").innerHTML = '<div class="thanks">고마워요! ⭐</div>'; refresh(); }, onSkip: () => { fb.skipLike(); $("prompt").innerHTML = ""; refresh(); } }); refresh(); };
+$("b-comment").onclick = () => { fb.addComment($("comment").value); $("comment").value = ""; refresh(); };
+$("b-csv").onclick = () => downloadText(document, "feedback.csv", fb.exportCSV());
+$("b-clear").onclick = () => { fb.clear(); refresh(); };
+refresh();
+</script></body></html>
