@@ -1,0 +1,135 @@
+from docx import Document
+from docx.shared import Pt, Cm, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_TABLE_ALIGNMENT
+from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
+d=Document()
+sec=d.sections[0]; sec.page_width=Cm(21); sec.page_height=Cm(29.7)
+sec.left_margin=sec.right_margin=Cm(2.2); sec.top_margin=Cm(2.0); sec.bottom_margin=Cm(1.8)
+st=d.styles["Normal"]; st.font.name="맑은 고딕"; st.font.size=Pt(10.5)
+st.element.rPr.rFonts.set(qn("w:eastAsia"),"맑은 고딕")
+st.paragraph_format.line_spacing=1.35; st.paragraph_format.space_after=Pt(4)
+for n,sz in(("Heading 1",15),("Heading 2",12)):
+    h=d.styles[n]; h.font.name="맑은 고딕"; h.font.size=Pt(sz); h.font.bold=True; h.font.color.rgb=RGBColor(0x1f,0x2a,0x44)
+    h.element.rPr.rFonts.set(qn("w:eastAsia"),"맑은 고딕"); h.paragraph_format.space_before=Pt(10); h.paragraph_format.space_after=Pt(3)
+GRAY=(0x5b,0x64,0x77)
+def P(t,bold=False,al=None,sz=None,color=None):
+    p=d.add_paragraph(); r=p.add_run(t); r.bold=bold
+    if sz: r.font.size=Pt(sz)
+    if color: r.font.color.rgb=RGBColor(*color)
+    if al is not None: p.alignment=al
+    return p
+def B(t):
+    p=d.add_paragraph(style="List Bullet"); p.add_run(t); return p
+def shade(c,hexc):
+    tcPr=c._tc.get_or_add_tcPr(); s=OxmlElement("w:shd"); s.set(qn("w:val"),"clear"); s.set(qn("w:fill"),hexc); tcPr.append(s)
+def T(rows,widths,head=True,sz=9.5,keep=False):
+    t=d.add_table(rows=len(rows),cols=len(rows[0])); t.style="Table Grid"; t.alignment=WD_TABLE_ALIGNMENT.CENTER; t.autofit=False
+    tblPr=t._tbl.tblPr; lay=OxmlElement('w:tblLayout'); lay.set(qn('w:type'),'fixed'); tblPr.append(lay)
+    for j,w in enumerate(widths): t.columns[j].width=Cm(w)
+    for i,r in enumerate(rows):
+        for j,v in enumerate(r):
+            c=t.cell(i,j); c.width=Cm(widths[j]); c.text=""
+            if j==0: pass
+            run=c.paragraphs[0].add_run(v); run.font.size=Pt(sz)
+            c.paragraphs[0].paragraph_format.line_spacing=1.15
+            if head and i==0: run.bold=True; run.font.color.rgb=RGBColor(255,255,255); shade(c,"1F2A44")
+    if keep:
+        for row in t.rows:
+            for c in row.cells:
+                for pp in c.paragraphs: pp.paragraph_format.keep_with_next=True
+    for row in t.rows:
+        trPr=row._tr.get_or_add_trPr(); cs=OxmlElement('w:cantSplit'); trPr.append(cs)
+    d.add_paragraph().paragraph_format.space_after=Pt(0); return t
+def IMG(path,w,cap):
+    p=d.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.add_run().add_picture(path,width=Cm(w))
+    P(cap,al=WD_ALIGN_PARAGRAPH.CENTER,sz=9,color=GRAY)
+
+# ---------- 표지
+P("");P("")
+P("AI 에이전트 스텝 체인 프로젝트 최종 보고서",bold=True,al=WD_ALIGN_PARAGRAPH.CENTER,sz=14,color=(0xff,0x8c,0x1a))
+P("꼬마 중장비 아카데미",bold=True,al=WD_ALIGN_PARAGRAPH.CENTER,sz=30)
+P("여러 AI 도구를 단계적으로 연결해 만든 3~6세 중장비 학습 게임",al=WD_ALIGN_PARAGRAPH.CENTER,sz=14)
+P("")
+T([["과목","(기입)"],["이름 / 학번","(기입)"],["제출일","2026-12-__ (마감 2026-12-16 23:59)"],["제출물","본 보고서(Word), 코드(ipynb·게임 소스), 발표 자료(HTML)"]],[4,11],head=False)
+IMG("figures/game_welcome.png",12.5,"그림 1. 완성된 게임의 첫 화면")
+d.add_page_break()
+
+# ---------- 1
+d.add_heading("1. 프로젝트 개요",1)
+P("건설 현장에서 안전교육을 한 뒤 교육받은 사람이 현장의 장비를 알아보는지 확인하는 앱을 구상한 것이 출발점이었다(Whimsical 구성도, 부록 A). 구상을 정리하던 중, 건설기계를 좋아하는 아이들이 많다는 점에서 \"어떤 장비인지 맞혀 보는 게임\"으로 먼저 만들어 보기로 하였다. 그 결과 3~6세 유아가 장비 이름, 하는 일, 안전한 행동을 놀이로 익히는 웹 게임 「꼬마 중장비 아카데미」를 만들었다. 같은 구조(그림 보고 고르기, 정답 해설, 진행 기록)는 실무의 교육 후 확인 앱으로 넓혀 쓸 수 있으나, 이번 과제에서 구현한 범위는 유아용 게임이다.")
+P("이 보고서는 완성된 게임이 아니라 \"어떤 AI 도구를 어떤 순서로 연결해 이 게임을 만들었는가\"에 초점을 둔다. 각 스텝의 결과가 다음 스텝의 입력이 되도록 구성하였고, 수행하지 않은 작업은 포함하지 않았다.")
+
+# ---------- 2
+d.add_heading("2. AI 활용 스텝 체인",1)
+P("작업을 10스텝, 3단계(A 기획·자료 수집, B 생성·가공, C 구현·검증)로 나누었다. 비슷한 작업은 하나의 스텝으로 묶었다(프로포절의 6스텝 체인을 이 10스텝으로 확장).")
+IMG("figures/chain.png",16,"그림 2. 10스텝 연결도 (앞 스텝의 결과물이 다음 스텝의 입력)")
+T([["스텝","사용한 도구","한 일","입력 → 출력","근거"],
+["1","Whimsical","기능·화면 아이디어 구조화","구상 → 기능 구성도(부록 A)","캡처 첨부"],
+["2","Genspark (수업의 데이터 수집 기법)","장비 사진 후보와 출처 검색","정의·조건 프롬프트 → 후보표","굴착기 18건 집계"],
+["3","직접 확인 + Claude","에이전트가 못 찾은 항목 보완, Claude로 함께 검토","후보표 → 확인한 후보표","사용자 진술(건수 기입)"],
+["4","Python (Colab용 노트북)","라이선스 등급 분류, 원본 대조, 중복·해상도 점검 코드","후보표 → 점검 노트북 01·02","코드 작성, 모의 응답으로만 시험"],
+["5","Gemini","장비 5종·배경 5종 이미지 생성","장비·배경 설명 → 원본 그림","프롬프트 기입 예정"],
+["6","Python 영상처리","흰 배경 제거, 경량 WebP 변환","원본 그림 → 투명 배경 자산","용량 수치 집계"],
+["7","Claude Code","웹 게임 구현","설계 지시·자산 → 게임","실행 화면·시험"],
+["8","자동 시험","단위·화면 시험 작성·실행","게임 → 통과 결과","시험 개수"],
+["9","Claude Code","아이 평가·행동 기록 기능, 분석 도구, 음성·효과음","게임 → 기록 CSV·분석 노트북 04","시험 개수"],
+["10","빌드·게시","단일 HTML 생성, 아티팩트 게시","게임 → 제출·시연 파일","파일 확인"]],[1.1,3.3,4.2,4.4,3.0],sz=9)
+
+# ---------- 3
+d.add_heading("3. 스텝별로 무엇을 어떻게 만들었나",1)
+d.add_heading("A. 기획·자료 수집 (스텝 1~4)",2)
+P("스텝 1 Whimsical. 사진 기반 퀴즈, 정답 해설, 학습 기록, 관리 기능 등을 마인드맵으로 펼쳐 구성도를 만들었다(부록 A). 구성도 전체를 구현하지는 않았고, 유아 게임에 필요한 부분만 골랐다. 구현에 반영한 것은 장비 이름 맞히기(보기 고르기), 정답 뒤 용도·특징 해설, 오답 시 힌트와 다시 하기, 안전 행동 고르기, 진행 상태 저장과 모험 지도, 별·배지, 보호자용 학습 현황과 기록이다. 사진 촬영·AI 인식, 관리자 기능, 로그인·알림 등은 이번 범위에서 구현하지 않았다.")
+P("스텝 2 Genspark. 수업에서 배운 데이터 수집 기법인 Genspark에 장비의 정의, 원하는 시점과 거리, 라이선스 조건을 담은 프롬프트를 입력해 사진 후보표를 받았다. 현재 확보한 것은 굴착기 1종의 후보 18건(모두 Wikimedia Commons)이다. 라이선스는 퍼블릭 도메인 6, CC0 4, CC BY-SA 3.0 3, CC BY-SA 4.0 3, 그 외 CC 2건이고 NC·ND 조건은 0건이다. 시점은 옆 10, 정면 6, 뒤 2이다. 이 표를 집계하다가 에이전트 요약 시트의 숫자(확보 40장, 위에서 본 사진 5장)와 실제 표(18행, 0장)가 다르다는 것을 발견하였다. 한 표에서 확인한 사례이지만, 에이전트의 요약을 그대로 보고하면 틀린 숫자가 된다는 점이 스텝 3을 둔 이유이다.")
+P("스텝 3 직접 확인 + Claude. 에이전트가 찾지 못한 항목은 직접 확인했고, 그 과정에서 Claude를 활용해 후보표의 내용을 함께 검토하였다. 확인 건수와 출처는 (기입)하며, 직접 확인한 사실은 사용자 진술로 표시한다.")
+P("스텝 4 Python 점검 코드. 후보표를 읽어 라이선스를 등급(A 재사용 가능, B 학습·평가 전용, X 항상 제외)으로 나누고 파일 sha256을 기록하는 노트북 01과, Wikimedia API 대조·dHash 중복 검사·해상도 기준 점검·CLIP 제로샷 확인을 하는 노트북 02를 작성하였다. 이 코드는 가짜 응답으로 동작만 시험했고, 실제 후보표에 대한 실행 결과는 아직 없다.")
+d.add_heading("B. 생성·가공 (스텝 5~6)",2)
+P("스텝 5 Gemini. 장비 5종(굴착기, 불도저, 휠로더, 덤프트럭, 이동식 크레인)과 배경 5종(구덩이, 도로, 야적장, 플랜트, 정비소)을 아이가 알아보기 쉬운 단순하고 일관된 만화풍으로 생성하였다. 프롬프트 원문은 부록 B에 (기입)한다.")
+P("스텝 6 Python 영상처리. 생성 이미지의 흰 배경을 투명하게 만들기 위해 임계값 처리, 영역 채우기(flood fill), 연결 성분 라벨링, 그림자 처리를 적용하고 WebP로 저장하였다(재현용 노트북 03). 장비 그림은 약 3.4~4.4MB에서 26~43KB로, 배경은 약 6.1~6.7MB에서 66~100KB(1600px)로 줄었다. 처리 중 굴착기 팔 사이의 닫힌 틈이 지워지지 않는 문제, 바닥 그림자가 남는 문제, 크레인 갈고리가 함께 지워지는 문제를 발견해 보정하였다.")
+d.add_heading("C. 구현·검증 (스텝 7~10)",2)
+P("스텝 7 Claude Code. 사용자가 쓴 게임 지시문과 스텝 6의 자산을 입력으로 Vite·React·TypeScript 웹 게임을 구현하였다. 게임은 이름 맞히기, 역할, 현장 미션, 그림자 맞히기, 안전, 최종 도전의 단계로 이루어진다. 설계 원칙은 다음과 같다.")
+B("진행 상태를 순수 함수 상태 머신으로 관리해 단계 잠금·해제를 일관되게 하고, 별은 문제당 한 번만 준다.")
+B("저장 데이터는 버전을 두고 불러올 때 검증한다. 틀려도 감점이나 빨간 X 없이 다시 시도하게 한다.")
+B("부모 화면은 2초 길게 눌러야 열린다. 스마트폰·태블릿·PC에서 모두 동작하는 반응형이다.")
+P("스텝 8 자동 시험. 단위 시험 48개와, 27개 시나리오를 4가지 화면 크기(스마트폰, 가로 스마트폰, 태블릿, 데스크톱)에서 실행하는 화면 시험 108개를 작성해 모두 통과하였다(이전 작업 환경에서 실행한 기록).")
+P("스텝 9 평가·행동 기록과 분석 도구. 게임에서 아이가 단계를 마칠 때 표정 3개(재미있었어요 / 보통이에요 / 조금 어려웠어요)와 \"또 하고 싶어요?\"로 평가를 남기고(건너뛰기 가능), 단계 입장·답 선택·다시 하기 같은 행동을 익명으로 기록하게 하였다. 기록은 기기 안에만 저장되며 보호자 화면에서 CSV로 내려받는다. 이 CSV를 분석하는 도구(표정 분포와 95% 신뢰구간, 단계별 평가, 세션별 행동 지표, 표정과 행동의 상관, 보호자 의견 분류)를 별도 노트북 04로 만들었다. 또한 정답이면 장비가 커지며 웃는 얼굴과 효과음으로 축하하고, 오답이면 우는 얼굴과 \"우리 다시 한번 해볼까요?\"로 격려하며, 말은 겹치지 않게 차례대로 읽도록 하였다. 다만 실제 아이 데이터는 아직 수집하지 않았고, 분석 도구는 정답이 정해진 가짜 데이터로만 시험하였다.")
+P("스텝 10 빌드·게시. 게임을 파일 하나로 된 HTML(약 1.1MB)로 빌드하고 클로드 아티팩트로 게시하였다. 인터넷 연결 없이 열어서 한 단계를 끝까지 플레이하고 CSV를 내려받아 분석 도구로 읽는 과정을 확인하였다.")
+IMG("figures/fig_game.png",14.5,"그림 3. 게임 화면: 문제(왼쪽 위), 정답 연출(오른쪽 위), 단계 통과 후 평가(왼쪽 아래), 보호자 화면의 평가 기록(오른쪽 아래, 시험 플레이 기록이며 아이 데이터가 아님)")
+
+# ---------- 4
+d.add_heading("4. 결과와 확인 방법",1)
+T([["항목","값","어떻게 확인했나"],
+["단위 시험 / 화면 시험","48개 / 108개(27×4) 통과","시험 실행(이전 환경), 실제 기기는 아님"],
+["평가·분석 키트 시험","JS 15, Python 8, 브라우저 7 통과","2026-12-06 실행, 새 폴더에 압축을 풀어 재확인"],
+["오프라인 실사용 점검","외부 요청 0건, 1단계 통과·기록·CSV·분석 정상","인터넷 차단 상태에서 실행"],
+["굴착기 사진 후보","18건 (모두 Wikimedia Commons)","후보표 직접 집계"],
+["후보표의 NC/ND 라이선스·URL 중복","각 0건","후보표 집계(원본 대조 전)"],
+["이미지 용량","장비 약 99% 감소","가공 전후 파일 크기"],
+["실제 아이 평가 데이터","없음","수집하지 않음"]],[4.6,5.4,6.0],keep=True)
+
+# ---------- 5
+d.add_heading("5. 한계",1)
+B("자료: 사진 후보는 굴착기 1종 18건뿐이며, Wikimedia 원본 대조와 CLIP 확인은 코드만 있고 실제 실행 결과가 없다.")
+B("AI 결과의 신뢰: 에이전트 요약의 숫자가 실제 표와 달랐다. 그래서 요약을 믿지 않고 표를 직접 집계하였고, 이 보고서의 수치는 집계한 값만 쓴다.")
+B("검증: 시험은 헤드리스 브라우저에서 돌렸다. 실제 스마트폰·사파리와 아이들의 사용은 확인하지 못했다. 목소리와 효과음도 실제로 들어 본 평가는 없다.")
+B("평가 기능: 아이 평가는 기반과 분석 도구까지만 마련했고, 결과 해석은 실제 데이터를 모은 뒤의 일이다. 어린이 정보이므로 이름·계정 없이 익명으로만 기록하고 서버로 보내지 않는다.")
+B("라이선스: 라이선스가 불분명한 사진은 학습·평가 전용(B)으로 분류하거나 제외(X)하며 게임에는 넣지 않는다.")
+
+# ---------- 6
+d.add_heading("6. AI 활용 표기",1)
+T([["도구","쓴 곳","스텝"],["Whimsical","기능 구성도(아이디어 구조화)","1"],["Genspark (AI 에이전트)","사진·출처 후보 검색","2"],["Gemini (이미지 생성 AI)","장비·배경 그림 생성","5"],["Claude / Claude Code","직접 확인 단계의 검토, 점검·영상처리·분석 코드, 게임, 시험, 평가 기능, 음성(Claude 음성)·문서 초안. 결과는 직접 확인","3, 4, 6~10"]],[4.5,9.5,2.0])
+P("부록  A. Whimsical 구성도(다음 쪽)   B. Gemini 프롬프트 원문 – (기입)   C. Genspark 프롬프트 원문 – (기입)   D. 코드 – notebooks 01~04, 게임 소스·평가 키트",sz=9.5)
+d.add_page_break()
+d.add_heading("부록 A. Whimsical 구성도",1)
+P("건설 안전교육 후 장비를 인지하는지 확인하는 앱을 구상한 구성도이다. 이 중 3장 스텝 1에 적은 부분만 게임에 구현하였다.",sz=9.5,color=GRAY)
+p=d.add_paragraph(); p.alignment=WD_ALIGN_PARAGRAPH.CENTER; p.add_run().add_picture("figures/whimsical.png",height=Cm(21.5))
+fp=sec.footer.paragraphs[0]; fp.alignment=WD_ALIGN_PARAGRAPH.CENTER
+r=fp.add_run()
+for typ,txt in(("begin",None),(None,"PAGE"),("end",None)):
+    if typ:
+        e=OxmlElement("w:fldChar"); e.set(qn("w:fldCharType"),typ)
+    else:
+        e=OxmlElement("w:instrText"); e.set(qn("xml:space"),"preserve"); e.text=txt
+    r._r.append(e)
+d.save("FINAL_REPORT.docx"); print("saved")
