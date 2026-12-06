@@ -51,7 +51,7 @@ s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건
 s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했습니다. 실제 후보표에 대한 실행 결과는 아직 없습니다.");
 // 5 B
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
-card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","설계 문서의 마스터 프롬프트(3D 카툰풍, 순백 배경)로 장비 5종과 배경 5종 생성",C.accent1);
+card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","설계 문서 3종을 주고 장비를 확인시킨 뒤, 3D 카툰풍 캐릭터 이미지 5종(순백 배경)을 생성",C.accent1);
 card(s,.5,3.2,4.4,1.75,"6","Python 영상처리","임계값, flood fill, 연결 성분 라벨링, 그림자 처리로 흰 배경을 투명하게 만들어 WebP로 저장",C.accent1);
 s.addText("약 99%",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.accent1,valign:"middle"}));
 s.addText("장비 그림 용량 감소: 약 3.4~4.4MB에서 22~36KB로",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
@@ -115,4 +115,16 @@ s.addText([{text:"게임에 구현한 것",options:{bold:true,color:C.accent3,br
  {text:"이번 범위에서 구현하지 않은 것",options:{bold:true,color:C.accent5,breakLine:true,paraSpaceAfter:6}},
  {text:"사진 촬영·AI 인식, 관리자 기능, 로그인·알림 등",options:{bullet:true}}],F({x:2.7,y:1.25,w:6.8,h:3.8,fontSize:14,color:C.text2}));
 s.addNotes("구성도 전체가 아니라 유아 게임에 필요한 부분만 골라 구현했습니다.");
+// 11 부록 B
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("부록. Gemini 요청과 응답",{placeholder:"title"});
+s.addText("설계 문서 3종을 올리고 \"장비를 확인하고 캐릭터 기반 사진을 작성\"하도록 요청 (사용자 제공 대화 기록)",F({x:.5,y:1.15,w:9,h:.5,fontSize:14,color:C.text2}));
+s.addTable([[hd("장비"),hd("Gemini가 확인한 특징"),hd("아이 맞춤 역할")],
+ [tc("굴착기"),tc("붐·암 끝 버킷, 궤도 바퀴"),tc("흙을 푹푹 파내요!")],
+ [tc("불도저"),tc("넓은 블레이드, 캐터필러"),tc("흙과 모래를 힘차게 밀어요!")],
+ [tc("휠로더"),tc("앞 버킷, 큰 고무 바퀴 4개"),tc("흙과 자갈을 퍼서 옮겨요!")],
+ [tc("덤프트럭"),tc("들리는 적재함, 큰 바퀴"),tc("흙과 돌을 싣고 쏟아내요!")],
+ [tc("이동식 크레인"),tc("긴 붐과 와이어 후크"),tc("무거운 짐을 번쩍 들어요!")]],
+ {x:.5,y:1.75,w:9,colW:[1.9,3.5,3.6],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle"});
+s.addText("배경 5종의 요청 내용과 프롬프트 원문은 보고서 부록 B에 기입",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
+s.addNotes("Gemini 응답은 설계 문서의 장비 5종과 특징을 확인해 준 내용입니다. 이미지 프롬프트 원문은 보고서 부록 B에 있습니다.");
 pres.writeFile({fileName:"FINAL_PRESENTATION.pptx"}).then(()=>applyTheme("FINAL_PRESENTATION.pptx",THEME)).then(()=>console.log("ok"));

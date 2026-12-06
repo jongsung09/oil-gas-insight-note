@@ -2,4 +2,4 @@
 1) Gemini로 만든 원본 그림 10장 (장비 5종, 배경 5종), 파일 이름에 id 포함
    excavator, bulldozer, wheel_loader, dump_truck, mobile_crane / pit, road, yard, plant, garage
    -> 06번 폴더의 가공 결과와 노트북 03(코랩) 재현의 입력
-2) Gemini 프롬프트 원문 (보고서 부록 B)
+2) 배경 5종 요청 내용(프롬프트) — 장비 요청·응답은 Gemini_요청과_응답.md 에 포함됨
