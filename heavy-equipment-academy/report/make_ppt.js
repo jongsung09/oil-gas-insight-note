@@ -125,6 +125,6 @@ s.addTable([[hd("장비"),hd("Gemini가 확인한 특징"),hd("아이 맞춤 역
  [tc("덤프트럭"),tc("들리는 적재함, 큰 바퀴"),tc("흙과 돌을 싣고 쏟아내요!")],
  [tc("이동식 크레인"),tc("긴 붐과 와이어 후크"),tc("무거운 짐을 번쩍 들어요!")]],
  {x:.5,y:1.75,w:9,colW:[1.9,3.5,3.6],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle"});
-s.addText("배경은 \"공사현장·플랜트 등 5개\"를 요청해 미션 5구역(터파기·길 만들기·운반·플랜트 인양·정비 차고) 테마로 생성",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
+s.addText("배경은 \"공사현장·플랜트 등 5개\"를 요청해 미션 5구역 테마 + 종합 현장 1장, 배경 6장 사용",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
 s.addNotes("Gemini 응답은 설계 문서의 장비 5종과 특징을 확인해 준 내용입니다. 이미지 프롬프트와 배경 요청은 보고서 부록 B에 있습니다.");
 pres.writeFile({fileName:"FINAL_PRESENTATION.pptx"}).then(()=>applyTheme("FINAL_PRESENTATION.pptx",THEME)).then(()=>console.log("ok"));

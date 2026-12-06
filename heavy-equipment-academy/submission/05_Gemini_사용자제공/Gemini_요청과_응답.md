@@ -33,3 +33,5 @@ Gemini 응답: 기획서의 어드벤처 맵 존(구역) 및 게임 미션(터�
 
 ## 지정한 화풍 (프롬프트 문구 기준)
 "premium 3D cartoon", "child-friendly rounded proportions", "soft studio lighting", "consistent children's animated movie quality". 특정 작품·작가명은 지정하지 않음. 결과 그림은 둥근 형태와 매끈한 점토 같은 질감의 3D 렌더 애니메이션풍(그림을 보고 기술).
+
+※ 제출한 배경 그림은 6장: 위 5가지 테마(구덩이·도로·야적장·플랜트·정비소) + 트럭·크레인이 함께 있는 종합 현장 1장(`site.webp`, 사용자가 6장 모두 사용하기로 함).

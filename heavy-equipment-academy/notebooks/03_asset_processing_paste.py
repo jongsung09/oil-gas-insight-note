@@ -10,7 +10,7 @@
 # 사용법
 #   - 파일 이름에 장비 id가 들어 있어야 한다:
 #     excavator, bulldozer, wheel_loader, dump_truck, mobile_crane  (예: excavator.png)
-#   - 배경은 pit, road, yard, plant, garage 가 들어 있는 이름 (예: pit.png)
+#   - 배경은 pit, road, yard, plant, garage, site 가 들어 있는 이름 (예: pit.png)
 #   - 코랩: 이 파일 전체를 한 셀에 붙여 넣고 실행 -> 업로드 창에서 원본 그림 선택
 #   - 로컬: python 03_asset_processing_paste.py <원본폴더> <결과폴더>
 # ------------------------------------------------------------
@@ -20,7 +20,7 @@ from PIL import Image, ImageFilter
 from scipy import ndimage
 
 EQUIPMENT = ["excavator", "bulldozer", "wheel_loader", "dump_truck", "mobile_crane"]
-BACKGROUNDS = ["pit", "road", "yard", "plant", "garage"]
+BACKGROUNDS = ["pit", "road", "yard", "plant", "garage", "site"]
 SIZE = 560          # 장비 정사각 캔버스
 BG_WIDTH = 1600     # 배경 가로 폭
 
