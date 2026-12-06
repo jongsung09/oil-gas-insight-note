@@ -1,10 +1,11 @@
-# 스텝 7·10 — 게임과 배포
+# 스텝 7·10 — 게임 (클로드 아티팩트로 제출)
+**제출 방식: 게임은 클로드 아티팩트 링크로 갈음합니다.** `https://claude.ai/artifact/J2AV9NBadt1GepkeeNTR26`
+- 아티팩트는 기본이 비공개입니다. 교수님이 열 수 있게 공유 설정을 하거나, 열리는 화면 캡처를 `../10_배포/`에 함께 넣어 주세요(**사용자 확인 필요**, 이 환경에서는 열람 권한을 확인하지 못했습니다).
+- 게임의 원래 소스(React/TypeScript)는 보유하지 않습니다(사용자 확인). 소스 대신 제출하는 것은 아티팩트와 아래 보관용 사본, 그리고 덧붙인 기능의 소스(`../09_평가분석/src/feedback.js`, `../../feedback-kit/patch/bridge.js`)입니다.
+
 | 파일 | 내용 |
 |---|---|
-| `kkoma_game_original.html` | 원본 게임(단일 HTML, 약 1.05MB) |
-| `kkoma_game_with_feedback.html` | 평가·행동 기록·연출·음성 기능을 덧붙인 게임(약 1.08MB). 더블클릭으로 실행 |
+| `kkoma_game_original.html` | 보관용 사본: 원본 게임(단일 HTML, 약 1.05MB) |
+| `kkoma_game_with_feedback.html` | 보관용 사본: 평가·행동 기록·연출·음성 기능을 덧붙인 게임(약 1.08MB). 아티팩트와 같은 내용 |
 | `check_game_html.py` | 크기·평가 패치 여부·외부 주소 정적 점검 |
-
-- 게임의 원래 소스(React/TypeScript)는 보유하지 않습니다(사용자 확인). 제출물은 빌드된 단일 HTML입니다. 평가·연출 기능의 소스는 `../09_평가분석/src/feedback.js`와 `../../feedback-kit/patch/bridge.js`입니다.
-- 게시: 클로드 아티팩트 `https://claude.ai/artifact/J2AV9NBadt1GepkeeNTR26` (사용자 계정 비공개 링크일 수 있음, 접속 확인은 사용자).
 - 실제 아이 평가 데이터는 없습니다.
