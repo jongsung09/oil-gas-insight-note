@@ -1,0 +1,144 @@
+== JS 단위 시험 ==
+TAP version 13
+# Subtest: 표정 평가는 1~3만 받고 그 밖의 값은 버린다
+ok 1 - 표정 평가는 1~3만 받고 그 밖의 값은 버린다
+  ---
+  duration_ms: 2.081259
+  type: 'test'
+  ...
+# Subtest: 건너뛰기는 기록하되 점수는 없다
+ok 2 - 건너뛰기는 기록하되 점수는 없다
+  ---
+  duration_ms: 0.366713
+  type: 'test'
+  ...
+# Subtest: 좋아요는 0 또는 1만
+ok 3 - 좋아요는 0 또는 1만
+  ---
+  duration_ms: 0.125141
+  type: 'test'
+  ...
+# Subtest: 허용하지 않은 필드(이름 등)는 저장되지 않는다
+ok 4 - 허용하지 않은 필드(이름 등)는 저장되지 않는다
+  ---
+  duration_ms: 0.814322
+  type: 'test'
+  ...
+# Subtest: 알 수 없는 이벤트 종류는 버린다
+ok 5 - 알 수 없는 이벤트 종류는 버린다
+  ---
+  duration_ms: 0.150196
+  type: 'test'
+  ...
+# Subtest: 저장하고 다시 불러온다
+ok 6 - 저장하고 다시 불러온다
+  ---
+  duration_ms: 1.429491
+  type: 'test'
+  ...
+# Subtest: 손상된 저장값은 무시하고 빈 상태로 시작한다
+ok 7 - 손상된 저장값은 무시하고 빈 상태로 시작한다
+  ---
+  duration_ms: 0.667817
+  type: 'test'
+  ...
+# Subtest: 저장값 안의 잘못된 이벤트만 걸러낸다
+ok 8 - 저장값 안의 잘못된 이벤트만 걸러낸다
+  ---
+  duration_ms: 0.118678
+  type: 'test'
+  ...
+# Subtest: 저장소가 없거나 쓰기 실패해도 예외 없이 메모리에서 동작
+ok 9 - 저장소가 없거나 쓰기 실패해도 예외 없이 메모리에서 동작
+  ---
+  duration_ms: 0.747495
+  type: 'test'
+  ...
+# Subtest: 이벤트 수는 상한을 넘지 않는다
+ok 10 - 이벤트 수는 상한을 넘지 않는다
+  ---
+  duration_ms: 1920.470545
+  type: 'test'
+  ...
+# Subtest: 보호자 의견은 200자로 자르고 빈 글은 저장하지 않는다
+ok 11 - 보호자 의견은 200자로 자르고 빈 글은 저장하지 않는다
+  ---
+  duration_ms: 0.385862
+  type: 'test'
+  ...
+# Subtest: CSV: 머리글, 쉼표·따옴표·줄바꿈 처리, 수식 주입 방지
+ok 12 - CSV: 머리글, 쉼표·따옴표·줄바꿈 처리, 수식 주입 방지
+  ---
+  duration_ms: 0.724724
+  type: 'test'
+  ...
+# Subtest: clear 후에는 저장소도 비워진다
+ok 13 - clear 후에는 저장소도 비워진다
+  ---
+  duration_ms: 0.135355
+  type: 'test'
+  ...
+# Subtest: 세션이 바뀌면 session_id가 달라지고, 서로 다른 세션으로 기록된다
+ok 14 - 세션이 바뀌면 session_id가 달라지고, 서로 다른 세션으로 기록된다
+  ---
+  duration_ms: 0.187577
+  type: 'test'
+  ...
+# Subtest: stage_complete의 숫자 필드는 음수·소수를 거부
+ok 15 - stage_complete의 숫자 필드는 음수·소수를 거부
+  ---
+  duration_ms: 0.093839
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1980.412635
+== 분석 도구 시험 ==
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.178s
+
+OK
+== 패치 재생성 확인 ==
+patched: /tmp/_rebuilt.html 1106KB (+31.6KB)
+배포 파일과 동일
+== 브라우저 시험 (화면 캡처는 임시 폴더에 저장) ==
+-- play_flow
+bridge loaded: true
+result-pass: 1
+sheet visible: 1 faces: 3
+sheet after: 0
+types: ["session_start","stage_enter","question_answer:ok","question_answer:ok","question_answer:ok","question_answer:ok","question_answer:ok","stage_complete","rating_face:3"]
+screen: map,parent-link
+gate: 11 + 9 = ?
+dashboard: 1 panel: 1
+csv downloaded
+textarea: 1
+errors: []
+-- react_check
+target bulldozer
+wrong react: 1 괜찮아요~ 우리 다시 한번 해볼까요?
+right react: 1 짝짝짝! 정답이에요! 최고예요!
+errors []
+-- voice_check
+[] []
+-- retry_check
+fail screen: 1 sheet on fail: 0
+["session_start","stage_enter","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","question_answer","retry"]
+errors []
+-- speech_order
+[{"dt":0,"text":"와아~ 맞혔어요! 정말 대단해요!"},{"dt":1550,"text":"덤프트럭이에요. 커다란 짐칸에 흙과 돌을 싣고 가서 내"},{"dt":3873,"text":"이 중장비는 무엇일까요?"}]
+다음 문제로 넘어간 시점(ms): 5168 | 첫 말: 와아~ 맞혔어요! 정말 대단해요!
+PASS errors []
+-- tts_check
+[{"dt":0,"voice":"airy","lang":"ko","text":"짝짝짝! 정답이에요! 최고예요!"},{"dt":1550,"voice":"airy","lang":"ko","text":"덤프트럭이에요. 커다란 짐칸에 흙과 돌을 싣"}] 기기음성 호출: 0
+PASS errors []
+-- fanfare_check
+음 개수: 16 첫 음 36 ms | 첫 말 1306 ms | 와아~ 맞혔어요! 정말 대단해
+PASS errors []

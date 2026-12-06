@@ -1,0 +1,12 @@
+﻿ts,session_id,type,stage_id,question_id,correct,attempt_no,attempts,duration_ms,value,skipped,age_band,reason,text
+1796526250732,76527781-b43d-4c63-be9d-ec4c209631ab,session_start,,,,,,,,,unknown,,
+1796526253016,76527781-b43d-4c63-be9d-ec4c209631ab,stage_enter,stage1,,,,,,,,,,
+1796526255100,76527781-b43d-4c63-be9d-ec4c209631ab,question_answer,stage1,q1,true,1,,,,,,,
+1796526258493,76527781-b43d-4c63-be9d-ec4c209631ab,question_answer,stage1,q2,true,1,,,,,,,
+1796526261976,76527781-b43d-4c63-be9d-ec4c209631ab,question_answer,stage1,q3,true,1,,,,,,,
+1796526265375,76527781-b43d-4c63-be9d-ec4c209631ab,question_answer,stage1,q4,true,1,,,,,,,
+1796526268778,76527781-b43d-4c63-be9d-ec4c209631ab,question_answer,stage1,q5,true,1,,,,,,,
+1796526272138,76527781-b43d-4c63-be9d-ec4c209631ab,stage_complete,stage1,,,,5,19122,,,,,
+1796526302971,76527781-b43d-4c63-be9d-ec4c209631ab,rating_face,stage1,,,,,,3,,,,
+1796526303481,76527781-b43d-4c63-be9d-ec4c209631ab,session_end,,,,,,,,,,close,
+1796526303508,0a2b6608-1c4a-4ade-8cea-666633591136,session_start,,,,,,,,,unknown,,
