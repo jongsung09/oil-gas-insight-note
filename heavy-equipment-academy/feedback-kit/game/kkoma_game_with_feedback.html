@@ -209,7 +209,11 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
 
     var speak = function (t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
 
-    // ---------- 아이 친화 음성: 게임의 모든 읽어주기에 한국어 여성 음성 + 밝은 톤 적용 ----------
+    // ---------- 아이 친화 음성 + 차례대로 말하기 ----------
+    // 1) 한국어 여성 음성·밝은 톤  2) 말이 겹치거나 끊기지 않도록 한 줄 세우기(문장 사이 쉼)
+    // 3) 정답이면 축하 말 → 쉼 → 설명 순서, 다음 문제로 넘어가는 시점도 말이 끝난 뒤로 늦춘다.
+    var GAP = 650, CHEER_MIN_MS = 1600;
+    var speechBusy = function () { return false; };
     (function () {
       try {
         var ss = window.speechSynthesis; if (!ss || ss.__fbVoice) return;
@@ -218,14 +222,58 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
           var vs = (ss.getVoices && ss.getVoices() || []).filter(function (x) { return /^ko([-_]|$)/i.test(x.lang || ""); });
           return vs.filter(function (x) { return FEMALE.test(x.name); })[0] || vs.filter(function (x) { return !MALE.test(x.name); })[0] || vs[0] || null;
         };
-        var orig = ss.speak.bind(ss);
-        ss.speak = function (u) {
-          try { u.lang = "ko-KR"; u.pitch = 1.35; u.rate = 1.0; u.volume = 1; } catch (e) {}
+        var oSpeak = ss.speak.bind(ss), oCancel = ss.cancel.bind(ss);
+        var oSet = window.setTimeout.bind(window), oClear = window.clearTimeout.bind(window);
+        var q = [], cur = null, gapping = false, startT = null;
+        var MI = "아쉬워요. 한 번 더 찾아볼까요?";
+        var step = function () {
+          if (cur || gapping || !q.length) return;
+          var it = q.shift(); cur = it; var u = it.u, done = false;
+          var end = function () { if (done) return; done = true; oClear(it.t); if (cur === it) cur = null; gapping = true; oSet(function () { gapping = false; step(); }, GAP); };
+          u.onend = end; u.onerror = end;
+          it.end = end;
+          try { u.lang = "ko-KR"; u.pitch = 1.35; u.rate = 0.95; u.volume = 1; } catch (e) {}
           try { var v = pick(); if (v) u.voice = v; } catch (e) {}
-          return orig(u);
+          it.t = oSet(end, Math.max(1500, String(u.text || "").length * 330) + 3000);   // 끝 신호가 안 오는 기기 대비
+          try { oSpeak(u); } catch (e) { end(); }
         };
+        var kick = function () { if (startT) return; startT = oSet(function () { startT = null; step(); }, 60); };   // 연출 말이 먼저 끼어들 틈
+        ss.speak = function (u) {
+          try {
+            var t = String(u.text || "");
+            if (t.indexOf(MI) === 0) t = t.slice(MI.length).trim();          // 오답 기본 문구는 연출 말과 겹치므로 힌트만 남긴다
+            else if (/^맞아요!\s*/.test(t)) t = t.replace(/^맞아요!\s*/, ""); // 정답 인사는 연출 말이 대신한다
+            if (!t) return; u.text = t;
+          } catch (e) {}
+          q.push({ u: u }); kick();
+        };
+        ss.cancel = function () {
+          q.length = 0; gapping = false;
+          var it = cur; cur = null;
+          if (it) { it.u.onend = null; it.u.onerror = null; oClear(it.t); }
+          try { oCancel(); } catch (e) {}
+        };
+        window.__fbSay = function (text) {            // 연출 말: 맨 앞에 끼워 넣는다
+          var u = new SpeechSynthesisUtterance(text); q.unshift({ u: u }); kick();
+        };
+        speechBusy = function () { return !!(cur || gapping || q.length || startT); };
+        // 정답 뒤 다음 문제로 넘어가는 게임의 타이머(1.6초)를, 말이 모두 끝난 뒤로 늦춘다
+        window.setTimeout = function (fn, ms) {
+          var rest = Array.prototype.slice.call(arguments, 2);
+          if (ms === 1600 && typeof fn === "function") {
+            var st = { dead: false }, t0 = Date.now(), id;
+            var wait = function () {
+              if (st.dead) return;
+              if ((speechBusy() || Date.now() - t0 < CHEER_MIN_MS) && Date.now() - t0 < 12000) { st.id = oSet(wait, 150); return; }
+              st.id = oSet(function () { if (!st.dead) fn.apply(null, rest); }, GAP);
+            };
+            st.id = oSet(wait, 400); id = st.id; pend[id] = st; return id;
+          }
+          return oSet.apply(null, [fn, ms].concat(rest));
+        };
+        var pend = {};
+        window.clearTimeout = function (id) { var st = pend[id]; if (st) { st.dead = true; oClear(st.id); delete pend[id]; } return oClear(id); };
         ss.__fbVoice = true;
-        if (ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
       } catch (e) {}
     })();
 
@@ -242,7 +290,7 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
       ".fb-emoji{font-size:46px;line-height:1}.fb-cap{font-size:15px;font-weight:700;word-break:keep-all;text-align:center}",
       ".fb-skip{display:block;margin:6px auto 0;background:none;border:0;color:#5b6477;font-size:15px;text-decoration:underline;min-height:44px;padding:0 16px}",
       ".fb-thanks{text-align:center;font-size:26px;font-weight:700;padding:14px 0;color:#2b2d42}",
-      ".fb-react{width:max-content;max-width:92vw;position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:70;pointer-events:none;text-align:center;animation:fbpop 1.9s ease forwards}",
+      ".fb-react{width:max-content;max-width:92vw;position:fixed;left:50%;top:14%;transform:translateX(-50%);z-index:70;pointer-events:none;text-align:center;animation:fbpop 2.6s ease forwards}",
       ".fb-react .fb-big{font-size:84px;line-height:1}.fb-react .fb-msg{display:inline-block;margin-top:4px;background:#fff;border:3px solid #ffd23f;border-radius:20px;padding:6px 18px;font-size:26px;font-weight:700;color:#2b2d42;word-break:keep-all}",
       ".fb-react.fb-sad .fb-msg{border-color:#8fb4ff}",
       "@keyframes fbpop{0%{opacity:0;transform:translateX(-50%) scale(.5)}15%{opacity:1;transform:translateX(-50%) scale(1.15)}30%{transform:translateX(-50%) scale(1)}85%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1)}}",
@@ -300,13 +348,13 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
       try {
         var old = doc.getElementById("fb-react"); if (old) old.remove();
         var r = doc.createElement("div"); r.id = "fb-react"; r.className = "fb-react" + (right ? "" : " fb-sad");
-        var msgs = right ? ["와, 맞았어요! 최고예요!", "우와, 정답이에요! 대단해요!", "짝짝짝! 잘했어요!"] : ["괜찮아요, 우리 다시 한번 해볼까요?"];
+        var msgs = right ? ["우와~ 정답이에요! 정말 잘했어요!", "짝짝짝! 정답이에요! 최고예요!", "와아~ 맞혔어요! 정말 대단해요!"] : ["괜찮아요~ 우리 다시 한번 해볼까요?"];
         var msg = msgs[Math.floor(Math.random() * msgs.length)];
         r.innerHTML = '<div class="fb-big">' + (right ? "😄" : "😢") + '</div><div class="fb-msg"></div>';
         r.lastChild.textContent = msg;
         doc.body.appendChild(r);
-        clearTimeout(reactTimer); reactTimer = setTimeout(function () { r.remove(); }, 2000);
-        speak(msg);
+        clearTimeout(reactTimer); reactTimer = setTimeout(function () { r.remove(); }, 2600);
+        if (window.__fbSay) window.__fbSay(msg); else speak(msg);
         if (el && el.animate) {
           if (right) el.animate([{ transform: "scale(1)" }, { transform: "scale(1.4) rotate(-4deg)" }, { transform: "scale(1.25) rotate(3deg)" }, { transform: "scale(1.3)" }], { duration: 1200, easing: "ease-out", fill: "forwards" });
           else el.animate([{ transform: "translateX(0)" }, { transform: "translateX(-8px)" }, { transform: "translateX(8px)" }, { transform: "translateX(-5px)" }, { transform: "translateX(0)" }], { duration: 450 });

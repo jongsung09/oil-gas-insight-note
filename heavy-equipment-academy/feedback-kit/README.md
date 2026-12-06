@@ -23,7 +23,7 @@
 | `patch/bridge.js`, `patch/build_patch.mjs` | 완성본 HTML 에 기능을 덧붙이는 패치 (아래 4번) |
 | `analysis/feedback_analysis.py`, `04_feedback_analysis.ipynb` | 분석 도구 (노트북은 코드가 내장되어 단독 실행 가능) |
 | `demo/` | 시연 페이지와 그 틀 |
-| `test/` | JS 단위 15개, Python 8개, 브라우저 시험 4개 |
+| `test/` | JS 단위 15개, Python 8개, 브라우저 시험 5개 |
 | `make_game.sh`, `run_checks.sh` | 패치 다시 만들기 / 전체 시험 한 번에 실행 |
 
 ## 3. 기록하는 것과 설계 원칙
@@ -37,13 +37,13 @@
 
 ## 4. 패치 방식 (게임 소스 없이 완성본에 기능 추가)
 `patch/bridge.js` 는 게임 코드를 고치지 않고 화면 변화를 읽는다: 게임이 이미 달아 둔 `data-testid` 와 `choice-right`/`choice-oops` 클래스를 관찰해 기록하고 연출을 덧씌운다.
-하는 일: ① 평가 시트(표정·좋아요) ② 행동 기록 ③ 정답 시 장비 확대+😄+축하 말, 오답 시 😢+격려 말 ④ 보호자 화면 패널·CSV ⑤ 모든 읽어주기에 한국어 **여성 음성 우선 선택 + 밝은 톤**(피치 1.35, 속도 1.0).
+하는 일: ① 평가 시트(표정·좋아요) ② 행동 기록 ③ 정답 시 장비 확대+😄+축하 말, 오답 시 😢+격려 말 ④ 보호자 화면 패널·CSV ⑤ 모든 읽어주기에 한국어 **여성 음성 우선 선택 + 밝은 톤**(피치 1.35, 속도 0.95) ⑥ **차례대로 말하기**: 말이 겹치거나 끊기지 않게 한 줄로 세우고 문장 사이에 0.65초 쉼을 둔다. 정답이면 "우와~ 정답이에요! 정말 잘했어요!"(3종 무작위) → 쉼 → 장비 설명 → 쉼 → 다음 문제 순서이고, 다음 문제로 넘어가는 시점도 말이 끝난 뒤로 늦춘다(게임의 1.6초 타이머만 늦추며 다른 동작은 그대로). 게임이 따로 하는 "맞아요!"·"아쉬워요…" 인사는 연출 말과 겹치므로 빼고 설명·힌트만 읽는다.
 
 ```
 ./make_game.sh                                   # 원본 → game/kkoma_game_with_feedback.html 재생성
 ./make_game.sh 내_원본.html 결과.html             # 다른 버전의 게임에 입히기
 ```
-- 연출 문구·피치·속도를 바꾸려면 `patch/bridge.js` 의 `react`(문구)와 "아이 친화 음성" 블록을 고친 뒤 위 명령을 다시 실행.
+- 연출 문구는 `react`, 쉼 길이는 `GAP`(ms), 피치·속도는 "아이 친화 음성" 블록에서 바꾼 뒤 위 명령을 다시 실행.
 - 게임이 다시 빌드되어 `data-testid` 이름이 바뀌면 패치가 화면을 못 찾을 수 있다. 그때는 `./run_checks.sh` 로 확인한다.
 - **게임 소스에 직접 넣는 방법**(권장 장기안): `src/feedback.js` 를 가져가 아래 호출 지점에 연결.
 
@@ -60,7 +60,7 @@
 ## 5. 시험과 재현 (다운받은 뒤)
 필요: Node 18+ (JS 시험), Python 3.9+ (분석). 브라우저 시험은 선택(`npm i -g playwright`).
 ```
-./run_checks.sh          # JS 15 + Python 8 + 패치 재생성 동일성 + (있으면) 브라우저 4개
+./run_checks.sh          # JS 15 + Python 8 + 패치 재생성 동일성 + (있으면) 브라우저 5개
 node --test test/*.test.js
 python3 -m unittest discover -s test -p "test_*.py"
 python3 analysis/feedback_analysis.py --synthetic   # 가짜 데이터로 분석 시험
