@@ -1,4 +1,4 @@
-"""스텝 5 백데이터: Gemini 원본 그림 폴더의 구성을 점검한다 (개수·이름·해상도·16:9).
+"""스텝 4 백데이터: Gemini 원본 그림 폴더의 구성을 점검한다 (개수·이름·해상도·16:9).
 사용: python3 check_originals.py 원본_배경6   (또는 장비 원본 폴더)
 기대: 배경은 pit/road/yard/plant/garage/site, 장비는 excavator/bulldozer/wheel_loader/dump_truck/mobile_crane 이름이 파일명에 들어 있을 것.
 """

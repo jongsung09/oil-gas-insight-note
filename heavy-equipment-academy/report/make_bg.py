@@ -1,7 +1,7 @@
 """PPT 배경 이미지 생성: 게임 배경(백데이터 06 결과)에 흰/남색 막을 씌우고 검정·노랑 안전 줄무늬를 더한다."""
 import sys, os
 from PIL import Image, ImageDraw
-SRC = sys.argv[1] if len(sys.argv) > 1 else "backdata/06_영상처리/결과_WebP"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "backdata/05_영상처리/결과_WebP"
 W, H = 1600, 900
 Y, K = (255, 201, 51), (28, 28, 28)
 

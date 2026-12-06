@@ -53,39 +53,39 @@ pages["c3_photos"] = card("03_직접확인/직접확인_사진 (10장, 장비 5�
 cmp_out = run([sys.executable, "03_직접확인/compare_quota_sheet.py", "02_genspark/유압굴착기_사진후보_18장.xlsx"], BD)
 pages["c3_compare"] = term("$ python3 compare_quota_sheet.py 유압굴착기_사진후보_18장.xlsx", cmp_out, 14, 900)
 # 5 Gemini
-g = open(P("05_gemini", "Gemini_요청과_응답.md"), encoding="utf-8").read()
-pages["c5_text"] = term("05_gemini/Gemini_요청과_응답.md", "\n".join(g.splitlines()[:34]), 12.5, 900)
+g = open(P("04_gemini", "Gemini_요청과_응답.md"), encoding="utf-8").read()
+pages["c5_text"] = term("04_gemini/Gemini_요청과_응답.md", "\n".join(g.splitlines()[:34]), 12.5, 900)
 bg = ""
 for n, lab in [("garage", "정비 차고"), ("plant", "플랜트"), ("yard", "야적장"), ("road", "도로"), ("pit", "구덩이"), ("site", "종합 현장")]:
-    p = os.path.abspath(P("05_gemini", "원본_배경6", n + ".webp"))
+    p = os.path.abspath(P("04_gemini", "원본_배경6", n + ".webp"))
     bg += f"<div style='width:50%;box-sizing:border-box;padding:4px'><img src='file://{p}' style='width:100%'><div style='font-size:13px'>{lab} ({n})</div></div>"
-pages["c5_bg"] = card("05_gemini/원본_배경6 — Gemini 배경 6장", f"<div style='display:flex;flex-wrap:wrap;padding:8px'>{bg}</div>", 14, 12, 1000)
+pages["c5_bg"] = card("04_gemini/원본_배경6 — Gemini 배경 6장", f"<div style='display:flex;flex-wrap:wrap;padding:8px'>{bg}</div>", 14, 12, 1000)
 # 6 영상처리
-code = open(P("06_영상처리", "asset_processing.py"), encoding="utf-8").read().splitlines()
+code = open(P("05_영상처리", "asset_processing.py"), encoding="utf-8").read().splitlines()
 start = next(i for i, l in enumerate(code) if l.startswith("def remove_background"))
 snip = "\n".join(code[start:start + 22])
-pages["c6_code"] = term("06_영상처리/asset_processing.py  (remove_background 발췌)", snip, 13, 900)
-rows6 = list(csv.reader(open(P("06_영상처리", "가공결과_표.csv"), encoding="utf-8-sig")))
+pages["c6_code"] = term("05_영상처리/asset_processing.py  (remove_background 발췌)", snip, 13, 900)
+rows6 = list(csv.reader(open(P("05_영상처리", "가공결과_표.csv"), encoding="utf-8-sig")))
 t6 = "<table>" + "".join("<tr>" + "".join((f"<th>{esc(c)}</th>" if i == 0 else f"<td>{esc(c)}</td>") for c in r) + "</tr>" for i, r in enumerate(rows6)) + "</table>"
-ver = run([sys.executable, "verify_outputs.py"], P("06_영상처리"))
-pages["c6_table"] = card("06_영상처리/가공결과_표.csv  ·  verify_outputs.py", t6, 13, 13, 900).replace("</div></body>", f"<pre style='font-size:12.5px;border-top:1px solid #d5dae5'>$ python3 verify_outputs.py\n{esc(chr(10).join(ver.splitlines()[-3:]))}</pre></div></body>")
+ver = run([sys.executable, "verify_outputs.py"], P("05_영상처리"))
+pages["c6_table"] = card("05_영상처리/가공결과_표.csv  ·  verify_outputs.py", t6, 13, 13, 900).replace("</div></body>", f"<pre style='font-size:12.5px;border-top:1px solid #d5dae5'>$ python3 verify_outputs.py\n{esc(chr(10).join(ver.splitlines()[-3:]))}</pre></div></body>")
 # 8 시험 로그
-log = open(P("08_시험기록", "run_checks_로그.txt"), encoding="utf-8").read().splitlines()
+log = open(P("07_시험기록", "run_checks_로그.txt"), encoding="utf-8").read().splitlines()
 keep = [l for l in log if l.startswith("==") or l.startswith("# tests") or l.startswith("# pass") or l.startswith("# fail") or l.startswith("Ran ") or l.strip() == "OK" or l.startswith("PASS") or "동일" in l]
-pages["c8_log"] = term("08_시험기록/run_checks_로그.txt  (요약 줄만 발췌)", "\n".join(keep[:40]), 14, 900)
+pages["c8_log"] = term("07_시험기록/run_checks_로그.txt  (요약 줄만 발췌)", "\n".join(keep[:40]), 14, 900)
 # 9 분석
-an = run([sys.executable, "analysis/feedback_analysis.py", "--synthetic"], P("09_평가분석"))
+an = run([sys.executable, "analysis/feedback_analysis.py", "--synthetic"], P("08_평가분석"))
 pages["c9_analysis"] = term("$ python3 analysis/feedback_analysis.py --synthetic  (가짜 데이터 시험)", "\n".join(an.splitlines()[:26]), 13, 900)
-head = "\n".join(open(P("09_평가분석", "시험플레이_feedback.csv"), encoding="utf-8-sig").read().splitlines()[:7])
-pages["c9_csv"] = term("09_평가분석/시험플레이_feedback.csv  (시험 플레이 기록 앞부분, 실제 아이 데이터 아님)", head, 11.5, 1100)
+head = "\n".join(open(P("08_평가분석", "시험플레이_feedback.csv"), encoding="utf-8-sig").read().splitlines()[:7])
+pages["c9_csv"] = term("08_평가분석/시험플레이_feedback.csv  (시험 플레이 기록 앞부분, 실제 아이 데이터 아님)", head, 11.5, 1100)
 # 10 run_all
 pages["c10_runall"] = term("backdata/실행결과_요약.txt  (python3 run_all.py)", open(P("실행결과_요약.txt"), encoding="utf-8").read(), 12.5, 1000)
 
 def src(rel, a, b): return "".join(open(P(*rel.split("/")), encoding="utf-8").read().splitlines(True)[a:b])
 pages["c2_code"] = term("02_genspark/aggregate_candidates.py  (집계 부분 발췌)", src("02_genspark/aggregate_candidates.py", 29, 66), 11.5, 1000)
 pages["c3_code"] = term("03_직접확인/compare_quota_sheet.py", src("03_직접확인/compare_quota_sheet.py", 0, 42), 11.5, 1000)
-pages["c6_verify"] = term("06_영상처리/verify_outputs.py", src("06_영상처리/verify_outputs.py", 0, 33), 12.5, 1000)
-pages["c9_code"] = term("09_평가분석/analysis/feedback_analysis.py  (앞부분 발췌)", src("09_평가분석/analysis/feedback_analysis.py", 0, 40), 11.5, 1000)
+pages["c6_verify"] = term("05_영상처리/verify_outputs.py", src("05_영상처리/verify_outputs.py", 0, 33), 12.5, 1000)
+pages["c9_code"] = term("08_평가분석/analysis/feedback_analysis.py  (앞부분 발췌)", src("08_평가분석/analysis/feedback_analysis.py", 0, 40), 11.5, 1000)
 pages["c10_code"] = term("run_all.py", src("run_all.py", 0, 31), 12, 1000)
 json.dump(list(pages), open(os.path.join(OUT, "pages.json"), "w"))
 for k, v in pages.items():
