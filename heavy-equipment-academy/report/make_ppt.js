@@ -5,9 +5,12 @@ const THEME={name:"Construction Academy",headFontFace:"Malgun Gothic",bodyFontFa
 const pres=new pptxgen(); pres.layout="LAYOUT_16x9"; pres.theme={headFontFace:THEME.headFontFace,bodyFontFace:THEME.bodyFontFace};
 pres.title="꼬마 중장비 아카데미 - AI 에이전트 스텝 체인 최종 발표";
 const C=pres.SchemeColor;
-pres.defineSlideMaster({title:"DARK",background:{color:C.text1},objects:[],
+pres.defineSlideMaster({title:"DARK",background:{path:"bg_cover.jpg"},objects:[],
  slideNumber:{x:9.2,y:5.2,w:.5,h:.3,fontSize:10,color:C.accent5}});
-pres.defineSlideMaster({title:"CONTENT",background:{color:C.background1},
+pres.defineSlideMaster({title:"CONTENT",background:{path:"bg_content.jpg"},
+ objects:[{placeholder:{options:{name:"title",type:"title",x:.5,y:.3,w:9,h:.75,fontSize:30,bold:true,color:C.text1,align:"left",valign:"middle",margin:0},text:""}}],
+ slideNumber:{x:9.2,y:5.2,w:.5,h:.3,fontSize:10,color:C.accent5}});
+pres.defineSlideMaster({title:"APPX",background:{path:"bg_appendix.jpg"},
  objects:[{placeholder:{options:{name:"title",type:"title",x:.5,y:.3,w:9,h:.75,fontSize:30,bold:true,color:C.text1,align:"left",valign:"middle",margin:0},text:""}}],
  slideNumber:{x:9.2,y:5.2,w:.5,h:.3,fontSize:10,color:C.accent5}});
 const F=(o)=>Object.assign({isTextBox:true,margin:0,valign:"top"},o);
@@ -27,7 +30,7 @@ let s=pres.addSlide({masterName:"DARK"});
 s.addText("AI 에이전트 스텝 체인 프로젝트 최종 보고서",F({x:.6,y:.7,w:4.7,h:.4,fontSize:14,bold:true,color:C.accent1}));
 s.addText("꼬마 중장비 아카데미",F({x:.6,y:1.2,w:4.7,h:1.2,fontSize:38,bold:true,color:C.background1,valign:"middle"}));
 s.addText("여러 AI 도구를 단계적으로 연결해 만든 3~6세 중장비 학습 게임",F({x:.6,y:2.6,w:4.6,h:.9,fontSize:16,color:C.background2}));
-s.addText("이름 / 학번 (기입)   ·   2026-12-__",F({x:.6,y:4.6,w:4.7,h:.3,fontSize:12,color:C.accent5}));
+s.addText("이름 / 학번 (기입)   ·   2026-12-__",F({x:.6,y:4.6,w:4.7,h:.3,fontSize:12,color:C.background1}));
 s.addImage({path:"game_welcome.png",x:5.5,y:1.3,w:4.0,h:2.25,altText:"완성된 게임의 첫 화면",objectName:"게임 첫 화면"});
 s.addNotes("이 문서가 최종 보고서입니다. 10스텝 체인을 따라 설명합니다. 한 일만 담았고, 하지 않은 일은 한계에서 밝힙니다.");
 // 2 개요
@@ -139,7 +142,7 @@ s.addTable([[hd("도구"),hd("쓴 곳"),hd("스텝")],
  {x:5.4,y:1.3,w:4.1,colW:[1.5,1.9,.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.55,valign:"middle"});
 s.addNotes("AI가 만든 결과는 직접 확인한 뒤 사용했고, 확인하지 못한 것은 한계로 적었습니다.");
 // 10 부록
-s=pres.addSlide({masterName:"CONTENT"}); s.addText("부록. Whimsical 구성도와 구현 범위",{placeholder:"title"});
+s=pres.addSlide({masterName:"APPX"}); s.addText("부록. Whimsical 구성도와 구현 범위",{placeholder:"title"});
 s.addImage({path:"whimsical.png",x:.5,y:1.2,w:1.78,h:4.0,altText:"Whimsical 구성도",objectName:"Whimsical 구성도"});
 s.addText([{text:"게임에 구현한 것",options:{bold:true,color:C.accent3,breakLine:true,paraSpaceAfter:6}},
  {text:"장비 이름 맞히기(보기 고르기)",options:{bullet:true,breakLine:true}},
@@ -150,7 +153,7 @@ s.addText([{text:"게임에 구현한 것",options:{bold:true,color:C.accent3,br
  {text:"사진 촬영·AI 인식, 관리자 기능, 로그인·알림 등",options:{bullet:true}}],F({x:2.7,y:1.25,w:6.8,h:3.8,fontSize:14,color:C.text2}));
 s.addNotes("구성도 전체가 아니라 유아 게임에 필요한 부분만 골라 구현했습니다.");
 // 11 부록 B
-s=pres.addSlide({masterName:"CONTENT"}); s.addText("부록. Gemini 요청과 응답",{placeholder:"title"});
+s=pres.addSlide({masterName:"APPX"}); s.addText("부록. Gemini 요청과 응답",{placeholder:"title"});
 s.addText("설계 문서 3종을 올리고 \"장비를 확인하고 캐릭터 기반 사진을 작성\"하도록 요청 (사용자 제공 대화 기록)",F({x:.5,y:1.15,w:9,h:.5,fontSize:14,color:C.text2}));
 s.addTable([[hd("장비"),hd("Gemini가 확인한 특징"),hd("아이 맞춤 역할")],
  [tc("굴착기"),tc("붐·암 끝 버킷, 궤도 바퀴"),tc("흙을 푹푹 파내요!")],
