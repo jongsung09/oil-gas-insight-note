@@ -125,7 +125,7 @@ s.addTable([[hd("구분"),hd("내용"),hd("위치")],
  [tc("백데이터"),tc("단계별 폴더, 파이썬 코드와 실행기 run_all.py"),tc("BackData 폴더")],
  [tc("실행 확인"),tc("run_all.py 9개 항목 통과 (2026-12-06)"),tc("실행결과_요약.txt")]],
  {x:.5,y:1.3,w:9,colW:[1.9,4.4,2.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.6,valign:"middle"});
-s.addText("사용자 제공이 필요한 자료: 노트북 01·02, 장비 원본 5장, 아티팩트 열람 캡처, Genspark 프롬프트 원문",F({x:.5,y:4.5,w:9,h:.5,fontSize:13,color:C.accent5}));
+s.addText("사용자 제공이 필요한 자료: 장비 원본 5장, 아티팩트 열람 캡처, Genspark 프롬프트 원문",F({x:.5,y:4.5,w:9,h:.5,fontSize:13,color:C.accent5}));
 s.addNotes("게임의 원래 소스는 보유하지 않아 제출하지 않습니다. 평가 기능의 소스는 백데이터에 있습니다.");
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("한계와 AI 활용 표기",{placeholder:"title"});
 s.addText([
@@ -207,14 +207,6 @@ appx("첨부 3-2. 대조표와 불일치","Python (compare_quota_sheet.py)","스
  ["쿼터 시트 값은 프롬프트의 목표치임을 확인","실제 불일치는 라이선스 집계(22 대 18)뿐","reconcile_summary.py로 요약 재계산"],
  "c3_compare","백데이터 03_직접확인/ 대조표와 스크립트");
 appx("첨부 3-3. 대조 코드","Python (compare_quota_sheet.py)","스텝 3 · 점검 시트 대조 코드",["엑셀의 쿼터·라이선스 수치와 실제 후보목록 행을 다시 집계해 비교","불일치가 있으면 종료 코드 1로 알림","쿼터 값은 프롬프트의 목표치로 보고 결과로 취급하지 않음"],"c3_code","백데이터 03_직접확인/compare_quota_sheet.py (앞부분)");
-// 4 자리표시
-s=pres.addSlide({masterName:"APPX"}); s.addText("첨부 4. Python 점검 노트북 01·02",{placeholder:"title"});
-s.addText("Python (Jupyter)",F({x:.4,y:1.15,w:4.0,h:.38,fontSize:13,bold:true,color:C.background1,fill:{color:C.accent3},align:"center",valign:"middle"}));
-s.addText("스텝 4 · 후보 점검",F({x:.4,y:1.58,w:4.0,h:.28,fontSize:11,color:C.accent5,bold:true}));
-s.addText(["노트북 01·02로 후보표를 점검 (모의 시험 기준)","실행 화면은 사용자 제공 자료로 대체 예정"].map((t,j,a)=>({text:t,options:{bullet:true,breakLine:j<a.length-1,paraSpaceAfter:5}})),F({x:.4,y:1.9,w:4.0,h:3.1,fontSize:11.5,color:C.text2,valign:"top"}));
-s.addShape(pres.ShapeType.rect,{x:4.6,y:1.15,w:5.0,h:3.65,fill:{color:"FFFFFF",transparency:35},line:{color:C.accent5,width:1.25,dashType:"dash"}});
-s.addText("[ 노트북 01·02 실행 화면 캡처 삽입 위치 ]",F({x:4.6,y:2.7,w:5.0,h:.6,fontSize:13,color:C.accent5,align:"center"}));
-s.addText("백데이터 04_점검코드/ (README만 포함)",F({x:4.6,y:4.9,w:5,h:.4,fontSize:9.5,color:C.accent5,valign:"top"}));
 // 5
 appx("첨부 5-1. Gemini 요청과 응답","Gemini","스텝 5 · 장비 확인과 이미지 요청",
  ["설계 문서 3종을 올리고 장비 확인과 캐릭터 기반 사진 작성 요청","장비 5종(굴착기, 불도저, 휠로더, 덤프트럭, 이동식 크레인) 특징 확인","배경은 미션 5구역 테마로 요청해 6장 생성","대화 기록은 사용자 제공"],
