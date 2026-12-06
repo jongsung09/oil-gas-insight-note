@@ -1,0 +1,20 @@
+import { createRequire } from "node:module"; const { chromium } = createRequire(import.meta.url)(process.env.PW_PATH || "playwright");
+const b = await chromium.launch(); const errs = [];
+const p = await b.newPage({ viewport: { width: 390, height: 780 }, hasTouch: true });
+p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+await p.goto("file://" + process.cwd() + "/demo/feedback_demo.html");
+await p.click("#b-start"); await p.click("#b-wrong"); await p.click("#b-done");
+console.log("faces shown:", await p.locator(".fb-face").count());
+const box = await p.locator(".fb-face").first().boundingBox(); console.log("face tap size:", Math.round(box.width), "x", Math.round(box.height));
+await p.screenshot({ path: process.argv[2] + "/demo_prompt.png" });
+await p.click(".fb-face[data-value='3']"); console.log("after select:", (await p.textContent("#prompt")).trim());
+await p.click("#b-done"); await p.click("[data-testid=face-skip]");
+await p.click("#b-finish"); await p.click(".fb-face[data-value='3']");
+await p.fill("#comment", "재미있게 놀았어요, 또 하고 싶대요"); await p.click("#b-comment");
+console.log("events:", await p.textContent("#count"));
+const [dl] = await Promise.all([p.waitForEvent("download"), p.click("#b-csv")]);
+await dl.saveAs(process.argv[2] + "/demo_export.csv");
+// 새로고침해도 기록이 남는지
+await p.reload(); console.log("after reload:", await p.textContent("#count"));
+await p.click("#b-clear"); console.log("after clear:", await p.textContent("#count"));
+console.log("errors:", errs); await b.close();
