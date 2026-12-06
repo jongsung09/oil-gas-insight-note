@@ -18,14 +18,18 @@ function card(s,x,y,w,h,head,sub,body,col){
   s.addText(sub,F({x:x+.7,y:y+.16,w:w-.85,h:.46,fontSize:16,bold:true,color:C.text1,valign:"middle"}));
   s.addText(body,F({x:x+.2,y:y+.78,w:w-.4,h:h-.9,fontSize:14,color:C.text2}));
 }
+const hs=(t)=>({text:t,options:{bold:true,color:C.background1,fill:{color:C.text1},fontSize:11}});
+const ts=(t)=>({text:t,options:{fontSize:10.5,color:C.text2}});
+const hd=(t)=>({text:t,options:{bold:true,color:C.background1,fill:{color:C.text1},fontSize:13}});
+const tc=(t)=>({text:t,options:{fontSize:13,color:C.text2}});
 // 1 표지
 let s=pres.addSlide({masterName:"DARK"});
-s.addText("AI 에이전트 스텝 체인 프로젝트 최종 발표",F({x:.6,y:.7,w:4.7,h:.4,fontSize:14,bold:true,color:C.accent1}));
+s.addText("AI 에이전트 스텝 체인 프로젝트 최종 보고서",F({x:.6,y:.7,w:4.7,h:.4,fontSize:14,bold:true,color:C.accent1}));
 s.addText("꼬마 중장비 아카데미",F({x:.6,y:1.2,w:4.7,h:1.2,fontSize:38,bold:true,color:C.background1,valign:"middle"}));
 s.addText("여러 AI 도구를 단계적으로 연결해 만든 3~6세 중장비 학습 게임",F({x:.6,y:2.6,w:4.6,h:.9,fontSize:16,color:C.background2}));
 s.addText("이름 / 학번 (기입)   ·   2026-12-__",F({x:.6,y:4.6,w:4.7,h:.3,fontSize:12,color:C.accent5}));
 s.addImage({path:"game_welcome.png",x:5.5,y:1.3,w:4.0,h:2.25,altText:"완성된 게임의 첫 화면",objectName:"게임 첫 화면"});
-s.addNotes("보고서의 10스텝 체인을 그대로 발표합니다. 한 일만 담았고, 하지 않은 일은 한계에서 밝힙니다.");
+s.addNotes("이 문서가 최종 보고서입니다. 10스텝 체인을 따라 설명합니다. 한 일만 담았고, 하지 않은 일은 한계에서 밝힙니다.");
 // 2 개요
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("현장 안전교육 구상에서 유아 게임으로",{placeholder:"title"});
 card(s,.5,1.3,2.85,3.3,"1","출발점","건설 현장 안전교육 후, 교육받은 사람이 장비를 알아보는지 확인하는 앱을 구상했습니다.",C.accent2);
@@ -41,13 +45,28 @@ s.addImage({path:"chain.png",x:.5,y:1.25,w:9,h:2.65,altText:"10스텝 연결도"
  s.addShape(pres.ShapeType.roundRect,{x,y:4.15,w:2.85,h:.85,fill:{color:a[2]},line:{color:a[2]},rectRadius:.1,objectName:"단계 칩"});
  s.addText([{text:a[0],options:{bold:true,breakLine:true}},{text:a[1]}],F({x:x+.15,y:4.15,w:2.55,h:.85,fontSize:14,color:C.background1,valign:"middle"}));});
 s.addNotes("프로포절의 6스텝을 10스텝으로 확장했습니다. 비슷한 작업은 하나의 스텝으로 묶었습니다.");
+// 3b 스텝 표
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("스텝별 도구, 입력→출력, 백데이터",{placeholder:"title"});
+s.addTable([[hs("스텝"),hs("도구"),hs("입력 → 출력"),hs("백데이터 폴더")],
+ [ts("1"),ts("Whimsical"),ts("구상 → 기능 구성도"),ts("01_whimsical")],
+ [ts("2"),ts("Genspark"),ts("조건 프롬프트 → 후보표, 설계 문서 3종"),ts("02_genspark")],
+ [ts("3"),ts("직접 확인 + Claude"),ts("후보표 → 확인한 후보표"),ts("03_직접확인")],
+ [ts("4"),ts("Python(Colab) 점검 코드"),ts("후보표 → 점검 노트북 01·02 (모의 시험만)"),ts("04_점검코드")],
+ [ts("5"),ts("Gemini"),ts("설계 문서 → 장비 5종 확인, 캐릭터 5장, 배경 6장"),ts("05_gemini")],
+ [ts("6"),ts("Python 영상처리"),ts("원본 그림 → 투명 배경 자산(WebP 11개)"),ts("06_영상처리")],
+ [ts("7"),ts("Claude Code (바이브 코딩)"),ts("설계 문서·자산 → 게임"),ts("07_게임")],
+ [ts("8"),ts("자동 시험"),ts("게임 → 통과 결과"),ts("08_시험기록")],
+ [ts("9"),ts("Claude Code"),ts("게임 → 평가·기록 기능, 분석 도구"),ts("09_평가분석")],
+ [ts("10"),ts("빌드·게시"),ts("게임 → 클로드 아티팩트"),ts("10_배포")]],
+ {x:.4,y:1.2,w:9.2,colW:[.6,2.3,4.6,1.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.33,valign:"middle"});
+s.addNotes("각 스텝의 근거 자료는 별도 제출하는 백데이터 폴더에 파이썬 코드와 함께 있습니다.");
 // 4 A
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("A. 기획·자료 수집 (스텝 1~4)",{placeholder:"title"});
 const cw=2.1,gp=.2;
 [["1","Whimsical","기능·화면 아이디어를 구성도로 정리"],["2","Genspark","사진 후보 검색과 게임 설계 문서 3종 작성"],["3","직접 확인 + Claude","못 찾은 항목을 보완하고 함께 검토"],["4","Python 점검 코드","라이선스·중복 점검 노트북 작성"]].forEach((a,i)=>card(s,.5+i*(cw+gp),1.25,cw,2.0,a[0],a[1],a[2],[C.accent2,C.accent2,C.accent2,C.accent5][i]));
 s.addShape(pres.ShapeType.roundRect,{x:.5,y:3.5,w:9,h:1.45,fill:{color:C.text1},line:{color:C.text1},rectRadius:.1,objectName:"발견 상자"});
 s.addText("18건",F({x:.75,y:3.6,w:1.7,h:1.25,fontSize:40,bold:true,color:C.accent4,valign:"middle",align:"center"}));
-s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건)",options:{bold:true,breakLine:true}},{text:"에이전트 요약은 확보 40장이라 했지만 실제 표는 18행이었습니다. 그래서 요약이 아니라 표를 직접 집계했습니다."}],F({x:2.6,y:3.65,w:6.7,h:1.15,fontSize:14,color:C.background1,valign:"middle"}));
+s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건)",options:{bold:true,breakLine:true}},{text:"에이전트 요약은 확보 40장이라 했지만 실제 표는 18행이었습니다. 그래서 요약이 아니라 표를 직접 집계했습니다. 엑셀은 내려받지 못해 표를 CSV로 옮겨 코드로 재계산했습니다."}],F({x:2.6,y:3.65,w:6.7,h:1.15,fontSize:14,color:C.background1,valign:"middle"}));
 s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했습니다. 실제 후보표에 대한 실행 결과는 아직 없습니다.");
 // 5 B
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
@@ -58,6 +77,12 @@ s.addText("장비 그림 1장 (가공 후 WebP, 560px)",F({x:5.3,y:2.35,w:4.2,h:
 s.addText("72~105KB",F({x:5.3,y:3.25,w:4.2,h:.8,fontSize:36,bold:true,color:C.accent2,valign:"middle"}));
 s.addText("배경 1장 (가공 후 WebP, 1600px)",F({x:5.3,y:4.1,w:4.2,h:.5,fontSize:14,color:C.text2}));
 s.addNotes("가공 중 발견해 보정한 문제 3가지: 굴착기 팔 사이의 닫힌 틈, 바닥 그림자, 크레인 갈고리가 함께 지워진 것. Gemini 요청과 응답은 보고서 부록 B에 있습니다.");
+// 초안 -> 최종
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("초안에서 최종까지: Claude 바이브 코딩",{placeholder:"title"});
+card(s,.5,1.3,2.85,3.5,"1","앞 단계 산출물","Genspark 설계 문서 3종과 Gemini 그림은 초안입니다(사용자 진술).",C.accent2);
+card(s,3.575,1.3,2.85,3.5,"2","Claude 대화로 수정","요구를 말하고 결과를 확인해 고치는 방식으로 게임을 완성했습니다.",C.accent1);
+card(s,6.65,1.3,2.85,3.5,"3","이 작업에서 확인되는 것","정답 시 장비 확대·웃는 표정 축하, 오답 격려, 아이 친화 음성과 말 순서·간격, 정답 팡파르, 평가·기록 기능",C.accent3);
+s.addNotes("이미지 프롬프트를 Claude에서 고쳤는지는 기록이 없어 적지 않았습니다.");
 // 6 C
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("C. 구현·검증 (스텝 7~8)",{placeholder:"title"});
 s.addImage({path:"fig_game.png",x:.5,y:1.2,w:5.6,h:3.17,altText:"게임 화면 네 장",objectName:"게임 화면"});
@@ -79,8 +104,6 @@ s.addText([{text:"정답: ",options:{bold:true,color:C.accent4}},{text:"장비�
 s.addNotes("실제 아이 데이터는 수집하지 않았습니다. '평가·분석 기반과 도구를 마련했다'까지가 이번 결과입니다.");
 // 8 결과
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("결과와 확인 방법",{placeholder:"title"});
-const hd=(t)=>({text:t,options:{bold:true,color:C.background1,fill:{color:C.text1},fontSize:13}});
-const tc=(t)=>({text:t,options:{fontSize:13,color:C.text2}});
 s.addTable([[hd("항목"),hd("값"),hd("확인 방법")],
  [tc("단위 / 화면 시험"),tc("48개 / 108개 통과"),tc("이전 환경 시험 실행")],
  [tc("평가·분석 키트"),tc("JS 15, Python 8, 브라우저 7 통과"),tc("2026-12-06, 새 폴더에서 재확인")],
@@ -91,12 +114,23 @@ s.addTable([[hd("항목"),hd("값"),hd("확인 방법")],
  {x:.5,y:1.3,w:9,colW:[2.6,3.7,2.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle",autoPage:false});
 s.addNotes("수치마다 어떻게 확인했는지 함께 표시했습니다.");
 // 9 한계 + 표기
+// 제출물
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("제출물과 백데이터 구성",{placeholder:"title"});
+s.addTable([[hd("구분"),hd("내용"),hd("위치")],
+ [tc("최종 보고서"),tc("이 PPT"),tc("FINAL_REPORT.pptx")],
+ [tc("게임"),tc("클로드 아티팩트로 갈음 (HTML은 보관용 사본)"),tc("백데이터 07_게임, 10_배포")],
+ [tc("백데이터"),tc("단계별 폴더, 파이썬 코드와 실행기 run_all.py"),tc("BackData 폴더")],
+ [tc("실행 확인"),tc("run_all.py 9개 항목 통과 (2026-12-06)"),tc("실행결과_요약.txt")]],
+ {x:.5,y:1.3,w:9,colW:[1.9,4.4,2.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.6,valign:"middle"});
+s.addText("사용자 제공이 필요한 자료: 노트북 01·02, 장비 원본 5장, 아티팩트 열람 캡처, Genspark 프롬프트 원문",F({x:.5,y:4.5,w:9,h:.5,fontSize:13,color:C.accent5}));
+s.addNotes("게임의 원래 소스는 보유하지 않아 제출하지 않습니다. 평가 기능의 소스는 백데이터에 있습니다.");
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("한계와 AI 활용 표기",{placeholder:"title"});
 s.addText([
  {text:"사진은 굴착기 1종 18건뿐, 원본 대조·CLIP 확인은 실행 결과 없음",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
  {text:"에이전트 요약 숫자가 실제 표와 달라 표를 직접 집계",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
  {text:"시험은 헤드리스 브라우저, 실제 기기·아이 사용은 미확인",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
- {text:"평가 기능은 기반과 도구까지, 해석은 실제 데이터 이후",options:{bullet:true}}],F({x:.5,y:1.25,w:4.6,h:3.7,fontSize:14,color:C.text2}));
+ {text:"평가 기능은 기반과 도구까지, 해석은 실제 데이터 이후",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
+ {text:"게임 원 소스는 보유하지 않아 아티팩트로 제출",options:{bullet:true}}],F({x:.5,y:1.25,w:4.6,h:3.7,fontSize:14,color:C.text2}));
 s.addTable([[hd("도구"),hd("쓴 곳"),hd("스텝")],
  [tc("Whimsical"),tc("기능 구성도"),tc("1")],
  [tc("Genspark"),tc("사진 후보 검색, 설계 문서 작성"),tc("2")],
@@ -127,4 +161,4 @@ s.addTable([[hd("장비"),hd("Gemini가 확인한 특징"),hd("아이 맞춤 역
  {x:.5,y:1.75,w:9,colW:[1.9,3.5,3.6],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle"});
 s.addText("배경은 \"공사현장·플랜트 등 5개\"를 요청해 미션 5구역 테마 + 종합 현장 1장, 배경 6장 사용",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
 s.addNotes("Gemini 응답은 설계 문서의 장비 5종과 특징을 확인해 준 내용입니다. 이미지 프롬프트와 배경 요청은 보고서 부록 B에 있습니다.");
-pres.writeFile({fileName:"FINAL_PRESENTATION.pptx"}).then(()=>applyTheme("FINAL_PRESENTATION.pptx",THEME)).then(()=>console.log("ok"));
+pres.writeFile({fileName:"FINAL_REPORT.pptx"}).then(()=>applyTheme("FINAL_REPORT.pptx",THEME)).then(()=>console.log("ok"));

@@ -5,7 +5,7 @@
 
 | 스텝 | 폴더 | 상태 | 내용 |
 |---|---|---|---|
-| 보고서·발표 | 00_보고서_발표 | 포함 | FINAL_REPORT.docx, FINAL_PRESENTATION.pptx |
+| 보고서·발표 | 00_보고서_발표 | 포함 | FINAL_REPORT.pptx(최종 보고서), FINAL_REPORT.docx(이전 서술형 버전) |
 | 1 Whimsical | 01_Whimsical | 포함 | 구성도 캡처(whimsical_구성도.png). Whimsical 원본 링크가 있으면 함께 제출 |
 | 2 Genspark | 02_Genspark_사용자제공 | 설계 문서 포함 / 나머지 **사용자 제공** | 설계 문서 3종(포함, Genspark 작성은 사용자 진술). 후보표 xlsx, 프롬프트 원문, 응답 캡처는 사용자 제공 |
 | 3 직접 확인 + Claude | 03_직접확인_사용자제공 | **사용자 제공** | 확인 목록·건수·출처, Claude 검토 기록 |
