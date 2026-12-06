@@ -10,7 +10,7 @@ export NODE_PATH="${NODE_PATH:-$(npm root -g 2>/dev/null)}"
 if node -e "require('playwright')" 2>/dev/null; then
   echo "== 브라우저 시험 (화면 캡처는 임시 폴더에 저장) =="
   F="$PWD/game/kkoma_game_with_feedback.html"; T="$PWD/test/browser"; W="$(mktemp -d)"
-  (cd "$W" && for t in play_flow react_check voice_check retry_check speech_order tts_check fanfare_check; do echo "-- $t"; node "$T/$t.cjs" "$F"; done)
+  (cd "$W" && for t in play_flow react_check voice_check retry_check speech_order tts_check fanfare_check next_question_check; do echo "-- $t"; node "$T/$t.cjs" "$F"; done)
 else
   echo "(playwright 가 없어 브라우저 시험은 건너뜀: npm i -g playwright 후 다시 실행)"
 fi

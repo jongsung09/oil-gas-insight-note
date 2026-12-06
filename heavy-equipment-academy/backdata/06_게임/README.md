@@ -9,3 +9,6 @@
 | `kkoma_game_with_feedback.html` | 보관용 사본: 평가·행동 기록·연출·음성 기능을 덧붙인 게임(약 1.08MB). 아티팩트와 같은 내용 |
 | `check_game_html.py` | 크기·평가 패치 여부·외부 주소 정적 점검 |
 - 실제 아이 평가 데이터는 없습니다.
+
+## 수정 기록
+- 2026-12-06: 정답을 맞힌 뒤 다음 문제로 넘어가면 앞 문제에서 커진 보기 카드가 그대로 남던 문제를 고쳤습니다. 원인은 정답 연출(카드 확대)이 끝난 뒤에도 유지되는 설정이었고, 게임이 같은 자리의 카드를 다음 문제에 다시 쓰기 때문에 나타났습니다. 수정은 `feedback-kit/patch/bridge.js`(연출 정리)이며 원본 게임(`kkoma_game_original.html`)에는 없던 문제입니다. 확인용 시험: `feedback-kit/test/browser/next_question_check.cjs`(수정 전 실패, 수정 후 통과).
