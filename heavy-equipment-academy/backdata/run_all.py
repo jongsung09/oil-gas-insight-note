@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = sys.executable
 STEPS = [
     ("2 후보표 집계 코드 (가짜 표 시험)", [P, "02_genspark/aggregate_candidates.py", "--selftest"], "."),
+    ("2 후보표 18행 집계 (실제 표)", [P, "aggregate_candidates.py", "후보표_굴착기_18건.csv"], "02_genspark"),
     ("3 요약 대조 코드 (가짜 표 시험)", [P, "03_직접확인/reconcile_summary.py", "--selftest"], "."),
     ("5 Gemini 원본 배경 점검", [P, "check_originals.py", "원본_배경6"], "05_gemini"),
     ("6 가공 결과 실측·표 대조", [P, "verify_outputs.py"], "06_영상처리"),
