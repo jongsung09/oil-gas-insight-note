@@ -1,0 +1,118 @@
+const pptxgen=require("pptxgenjs");
+const {applyTheme}=require("/root/.claude/skills/synced/6ab045f0-cd43-47a1-b509-d232bf93417b_77e7fab5-5e67-4ed0-b43d-33fb3041fc0e/pptx/scripts/apply_theme.js");
+const THEME={name:"Construction Academy",headFontFace:"Malgun Gothic",bodyFontFace:"Malgun Gothic",
+ colors:{dk1:"1F2A44",lt1:"FFFFFF",dk2:"36454F",lt2:"F2F4F8",accent1:"FF8C1A",accent2:"2F6FDE",accent3:"2AA44F",accent4:"FFC933",accent5:"8A93A6",accent6:"D64545",hlink:"2F6FDE",folHlink:"8A93A6"}};
+const pres=new pptxgen(); pres.layout="LAYOUT_16x9"; pres.theme={headFontFace:THEME.headFontFace,bodyFontFace:THEME.bodyFontFace};
+pres.title="꼬마 중장비 아카데미 - AI 에이전트 스텝 체인 최종 발표";
+const C=pres.SchemeColor;
+pres.defineSlideMaster({title:"DARK",background:{color:C.text1},objects:[],
+ slideNumber:{x:9.2,y:5.2,w:.5,h:.3,fontSize:10,color:C.accent5}});
+pres.defineSlideMaster({title:"CONTENT",background:{color:C.background1},
+ objects:[{placeholder:{options:{name:"title",type:"title",x:.5,y:.3,w:9,h:.75,fontSize:30,bold:true,color:C.text1,align:"left",valign:"middle",margin:0},text:""}}],
+ slideNumber:{x:9.2,y:5.2,w:.5,h:.3,fontSize:10,color:C.accent5}});
+const F=(o)=>Object.assign({isTextBox:true,margin:0,valign:"top"},o);
+function card(s,x,y,w,h,head,sub,body,col){
+  s.addShape(pres.ShapeType.roundRect,{x,y,w,h,fill:{color:C.background2},line:{color:C.background2},rectRadius:.12,objectName:"카드"});
+  s.addShape(pres.ShapeType.ellipse,{x:x+.18,y:y+.18,w:.42,h:.42,fill:{color:col},line:{color:col},objectName:"번호"});
+  s.addText(head,F({x:x+.18,y:y+.18,w:.42,h:.42,fontSize:14,bold:true,color:C.background1,align:"center",valign:"middle"}));
+  s.addText(sub,F({x:x+.7,y:y+.16,w:w-.85,h:.46,fontSize:16,bold:true,color:C.text1,valign:"middle"}));
+  s.addText(body,F({x:x+.2,y:y+.78,w:w-.4,h:h-.9,fontSize:14,color:C.text2}));
+}
+// 1 표지
+let s=pres.addSlide({masterName:"DARK"});
+s.addText("AI 에이전트 스텝 체인 프로젝트 최종 발표",F({x:.6,y:.7,w:4.7,h:.4,fontSize:14,bold:true,color:C.accent1}));
+s.addText("꼬마 중장비 아카데미",F({x:.6,y:1.2,w:4.7,h:1.2,fontSize:38,bold:true,color:C.background1,valign:"middle"}));
+s.addText("여러 AI 도구를 단계적으로 연결해 만든 3~6세 중장비 학습 게임",F({x:.6,y:2.6,w:4.6,h:.9,fontSize:16,color:C.background2}));
+s.addText("이름 / 학번 (기입)   ·   2026-12-__",F({x:.6,y:4.6,w:4.7,h:.3,fontSize:12,color:C.accent5}));
+s.addImage({path:"game_welcome.png",x:5.5,y:1.3,w:4.0,h:2.25,altText:"완성된 게임의 첫 화면",objectName:"게임 첫 화면"});
+s.addNotes("보고서의 10스텝 체인을 그대로 발표합니다. 한 일만 담았고, 하지 않은 일은 한계에서 밝힙니다.");
+// 2 개요
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("현장 안전교육 구상에서 유아 게임으로",{placeholder:"title"});
+card(s,.5,1.3,2.85,3.3,"1","출발점","건설 현장 안전교육 후, 교육받은 사람이 장비를 알아보는지 확인하는 앱을 구상했습니다.",C.accent2);
+card(s,3.575,1.3,2.85,3.3,"2","전환","건설기계를 좋아하는 아이들이 많다는 점에서, 장비 이름을 맞히는 게임으로 먼저 만들었습니다.",C.accent1);
+card(s,6.65,1.3,2.85,3.3,"3","결과와 확장","3~6세용 웹 게임을 완성했습니다. 같은 구조는 실무의 교육 후 확인 앱으로 넓힐 수 있습니다.",C.accent3);
+s.addText("초점: 어떤 AI 도구를 어떤 순서로 연결해 만들었는가",F({x:.5,y:4.8,w:8.5,h:.35,fontSize:14,bold:true,color:C.accent1}));
+s.addNotes("구상(Whimsical)은 부록 A. 이번 과제에서 구현한 범위는 유아용 게임입니다.");
+// 3 체인
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("10스텝 체인: 앞 결과가 다음 입력",{placeholder:"title"});
+s.addImage({path:"chain.png",x:.5,y:1.25,w:9,h:2.65,altText:"10스텝 연결도",objectName:"스텝 연결도"});
+[["A 기획·자료 수집","스텝 1~4",C.accent2],["B 생성·가공","스텝 5~6",C.accent1],["C 구현·검증","스텝 7~10",C.accent3]].forEach((a,i)=>{
+ const x=.5+i*3.07;
+ s.addShape(pres.ShapeType.roundRect,{x,y:4.15,w:2.85,h:.85,fill:{color:a[2]},line:{color:a[2]},rectRadius:.1,objectName:"단계 칩"});
+ s.addText([{text:a[0],options:{bold:true,breakLine:true}},{text:a[1]}],F({x:x+.15,y:4.15,w:2.55,h:.85,fontSize:14,color:C.background1,valign:"middle"}));});
+s.addNotes("프로포절의 6스텝을 10스텝으로 확장했습니다. 비슷한 작업은 하나의 스텝으로 묶었습니다.");
+// 4 A
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("A. 기획·자료 수집 (스텝 1~4)",{placeholder:"title"});
+const cw=2.1,gp=.2;
+[["1","Whimsical","기능·화면 아이디어를 구성도로 정리"],["2","Genspark","수업의 데이터 수집 기법으로 사진 후보 검색"],["3","직접 확인 + Claude","못 찾은 항목을 보완하고 함께 검토"],["4","Python 점검 코드","라이선스·중복 점검 노트북 작성"]].forEach((a,i)=>card(s,.5+i*(cw+gp),1.25,cw,2.0,a[0],a[1],a[2],[C.accent2,C.accent2,C.accent2,C.accent5][i]));
+s.addShape(pres.ShapeType.roundRect,{x:.5,y:3.5,w:9,h:1.45,fill:{color:C.text1},line:{color:C.text1},rectRadius:.1,objectName:"발견 상자"});
+s.addText("18건",F({x:.75,y:3.6,w:1.7,h:1.25,fontSize:40,bold:true,color:C.accent4,valign:"middle",align:"center"}));
+s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건)",options:{bold:true,breakLine:true}},{text:"에이전트 요약은 확보 40장이라 했지만 실제 표는 18행이었습니다. 그래서 요약이 아니라 표를 직접 집계했습니다."}],F({x:2.6,y:3.65,w:6.7,h:1.15,fontSize:14,color:C.background1,valign:"middle"}));
+s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했습니다. 실제 후보표에 대한 실행 결과는 아직 없습니다.");
+// 5 B
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
+card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","장비 5종(굴착기, 불도저, 휠로더, 덤프트럭, 이동식 크레인)과 배경 5종을 단순한 만화풍으로 생성",C.accent1);
+card(s,.5,3.2,4.4,1.75,"6","Python 영상처리","임계값, flood fill, 연결 성분 라벨링, 그림자 처리로 흰 배경을 투명하게 만들어 WebP로 저장",C.accent1);
+s.addText("약 99%",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.accent1,valign:"middle"}));
+s.addText("장비 그림 용량 감소: 약 3.4~4.4MB에서 26~43KB로",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
+s.addText("66~100KB",F({x:5.3,y:3.25,w:4.2,h:.8,fontSize:36,bold:true,color:C.accent2,valign:"middle"}));
+s.addText("배경 1장 (원본 약 6.1~6.7MB, 1600px)",F({x:5.3,y:4.1,w:4.2,h:.5,fontSize:14,color:C.text2}));
+s.addNotes("가공 중 발견해 보정한 문제 3가지: 굴착기 팔 사이의 닫힌 틈, 바닥 그림자, 크레인 갈고리가 함께 지워진 것. Gemini 프롬프트 원문은 보고서 부록 B에 기입합니다.");
+// 6 C
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("C. 구현·검증 (스텝 7~8)",{placeholder:"title"});
+s.addImage({path:"fig_game.png",x:.5,y:1.2,w:5.6,h:3.17,altText:"게임 화면 네 장",objectName:"게임 화면"});
+s.addText("문제 · 정답 연출 · 단계 후 평가 · 보호자 화면",F({x:.5,y:4.45,w:5.6,h:.3,fontSize:12,color:C.accent5}));
+s.addText([
+ {text:"Claude Code로 Vite·React·TypeScript 웹 게임 구현",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
+ {text:"이름 → 역할 → 현장 미션 → 그림자 → 안전 → 최종 도전",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
+ {text:"틀려도 감점 없이 다시 시도, 보호자 화면은 2초 길게 눌러 열림",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
+ {text:"단위 시험 48개, 화면 시험 108개 통과 (이전 환경 실행)",options:{bullet:true}}],F({x:6.4,y:1.25,w:3.1,h:3.6,fontSize:14,color:C.text2}));
+s.addNotes("화면 시험은 27개 시나리오를 4가지 화면 크기에서 실행한 것입니다. 헤드리스 브라우저 기준이며 실제 기기는 아닙니다.");
+// 7 평가
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("스텝 9. 아이 평가·행동 기록과 분석 도구",{placeholder:"title"});
+const w3=2.85;
+card(s,.5,1.25,w3,2.3,"평","평가","표정 3개와 \"또 하고 싶어요?\", 건너뛰기 항상 가능",C.accent2);
+card(s,3.575,1.25,w3,2.3,"기","기록","이름·계정 없이 익명, 기기 안에만 저장, 보호자가 CSV로 내려받기",C.accent1);
+card(s,6.65,1.25,w3,2.3,"분","분석","표정 분포·95% 신뢰구간, 행동 지표, 상관. 가짜 데이터로만 시험",C.accent3);
+s.addShape(pres.ShapeType.roundRect,{x:.5,y:3.8,w:9,h:1.15,fill:{color:C.text1},line:{color:C.text1},rectRadius:.1,objectName:"연출 상자"});
+s.addText([{text:"정답: ",options:{bold:true,color:C.accent4}},{text:"장비가 커지고 웃는 얼굴 + 팡파르 + 축하 말",options:{color:C.background1,breakLine:true}},{text:"오답: ",options:{bold:true,color:C.accent4}},{text:"우는 얼굴 + \"우리 다시 한번 해볼까요?\" (말은 겹치지 않게 차례로)",options:{color:C.background1}}],F({x:.8,y:3.8,w:8.4,h:1.15,fontSize:14,valign:"middle"}));
+s.addNotes("실제 아이 데이터는 수집하지 않았습니다. '평가·분석 기반과 도구를 마련했다'까지가 이번 결과입니다.");
+// 8 결과
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("결과와 확인 방법",{placeholder:"title"});
+const hd=(t)=>({text:t,options:{bold:true,color:C.background1,fill:{color:C.text1},fontSize:13}});
+const tc=(t)=>({text:t,options:{fontSize:13,color:C.text2}});
+s.addTable([[hd("항목"),hd("값"),hd("확인 방법")],
+ [tc("단위 / 화면 시험"),tc("48개 / 108개 통과"),tc("이전 환경 시험 실행")],
+ [tc("평가·분석 키트"),tc("JS 15, Python 8, 브라우저 7 통과"),tc("2026-12-06, 새 폴더에서 재확인")],
+ [tc("오프라인 실사용"),tc("외부 요청 0건, 기록·CSV·분석 정상"),tc("인터넷 차단 상태 실행")],
+ [tc("굴착기 사진 후보"),tc("18건 (NC·ND, URL 중복 0)"),tc("후보표 직접 집계")],
+ [tc("장비 그림 용량"),tc("약 99% 감소"),tc("가공 전후 파일 크기")],
+ [tc("실제 아이 평가 데이터"),tc("없음"),tc("수집하지 않음")]],
+ {x:.5,y:1.3,w:9,colW:[2.6,3.7,2.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle",autoPage:false});
+s.addNotes("수치마다 어떻게 확인했는지 함께 표시했습니다.");
+// 9 한계 + 표기
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("한계와 AI 활용 표기",{placeholder:"title"});
+s.addText([
+ {text:"사진은 굴착기 1종 18건뿐, 원본 대조·CLIP 확인은 실행 결과 없음",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
+ {text:"에이전트 요약 숫자가 실제 표와 달라 표를 직접 집계",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
+ {text:"시험은 헤드리스 브라우저, 실제 기기·아이 사용은 미확인",options:{bullet:true,breakLine:true,paraSpaceAfter:6}},
+ {text:"평가 기능은 기반과 도구까지, 해석은 실제 데이터 이후",options:{bullet:true}}],F({x:.5,y:1.25,w:4.6,h:3.7,fontSize:14,color:C.text2}));
+s.addTable([[hd("도구"),hd("쓴 곳"),hd("스텝")],
+ [tc("Whimsical"),tc("기능 구성도"),tc("1")],
+ [tc("Genspark"),tc("사진 후보 검색"),tc("2")],
+ [tc("Gemini"),tc("장비·배경 생성"),tc("5")],
+ [tc("Claude / Claude Code"),tc("검토, 코드, 게임, 시험, 평가 기능"),tc("3, 4, 6~10")]],
+ {x:5.4,y:1.3,w:4.1,colW:[1.5,1.9,.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.55,valign:"middle"});
+s.addNotes("AI가 만든 결과는 직접 확인한 뒤 사용했고, 확인하지 못한 것은 한계로 적었습니다.");
+// 10 부록
+s=pres.addSlide({masterName:"CONTENT"}); s.addText("부록. Whimsical 구성도와 구현 범위",{placeholder:"title"});
+s.addImage({path:"whimsical.png",x:.5,y:1.2,w:1.78,h:4.0,altText:"Whimsical 구성도",objectName:"Whimsical 구성도"});
+s.addText([{text:"게임에 구현한 것",options:{bold:true,color:C.accent3,breakLine:true,paraSpaceAfter:6}},
+ {text:"장비 이름 맞히기(보기 고르기)",options:{bullet:true,breakLine:true}},
+ {text:"정답 해설, 오답 힌트와 다시 하기",options:{bullet:true,breakLine:true}},
+ {text:"안전 행동 고르기, 진행 저장과 모험 지도",options:{bullet:true,breakLine:true}},
+ {text:"별·배지, 보호자용 학습 현황과 기록",options:{bullet:true,breakLine:true,paraSpaceAfter:12}},
+ {text:"이번 범위에서 구현하지 않은 것",options:{bold:true,color:C.accent5,breakLine:true,paraSpaceAfter:6}},
+ {text:"사진 촬영·AI 인식, 관리자 기능, 로그인·알림 등",options:{bullet:true}}],F({x:2.7,y:1.25,w:6.8,h:3.8,fontSize:14,color:C.text2}));
+s.addNotes("구성도 전체가 아니라 유아 게임에 필요한 부분만 골라 구현했습니다.");
+pres.writeFile({fileName:"FINAL_PRESENTATION.pptx"}).then(()=>applyTheme("FINAL_PRESENTATION.pptx",THEME)).then(()=>console.log("ok"));
