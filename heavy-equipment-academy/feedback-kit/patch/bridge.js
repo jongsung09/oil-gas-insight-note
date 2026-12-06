@@ -13,6 +13,26 @@
 
     var speak = function (t) { try { var u = new SpeechSynthesisUtterance(t); u.lang = "ko-KR"; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
 
+    // ---------- 아이 친화 음성: 게임의 모든 읽어주기에 한국어 여성 음성 + 밝은 톤 적용 ----------
+    (function () {
+      try {
+        var ss = window.speechSynthesis; if (!ss || ss.__fbVoice) return;
+        var FEMALE = /yuna|유나|sunhi|선히|heami|혜미|seoyeon|서연|google.*(한국|korean)|korean.*female|female/i, MALE = /injoon|인준|hyunsu|현수|male(?!.*fe)|남/i;
+        var pick = function () {
+          var vs = (ss.getVoices && ss.getVoices() || []).filter(function (x) { return /^ko([-_]|$)/i.test(x.lang || ""); });
+          return vs.filter(function (x) { return FEMALE.test(x.name); })[0] || vs.filter(function (x) { return !MALE.test(x.name); })[0] || vs[0] || null;
+        };
+        var orig = ss.speak.bind(ss);
+        ss.speak = function (u) {
+          try { u.lang = "ko-KR"; u.pitch = 1.35; u.rate = 1.0; u.volume = 1; } catch (e) {}
+          try { var v = pick(); if (v) u.voice = v; } catch (e) {}
+          return orig(u);
+        };
+        ss.__fbVoice = true;
+        if (ss.addEventListener) ss.addEventListener("voiceschanged", function () {});
+      } catch (e) {}
+    })();
+
     // ---------- 스타일 ----------
     var st = doc.createElement("style");
     st.textContent = [
