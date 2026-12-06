@@ -32,10 +32,11 @@
         };
         var oSpeak = ss.speak.bind(ss), oCancel = ss.cancel.bind(ss);
         var oSet = window.setTimeout.bind(window), oClear = window.clearTimeout.bind(window);
-        var q = [], cur = null, gapping = false, startT = null;
+        var q = [], cur = null, gapping = false, startT = null, holdUntil = 0;
         var MI = "아쉬워요. 한 번 더 찾아볼까요?";
         var step = function () {
           if (cur || gapping || !q.length) return;
+          if (Date.now() < holdUntil) { if (!startT) startT = oSet(function () { startT = null; step(); }, holdUntil - Date.now() + 20); return; }   // 효과음이 끝난 뒤에 말하기
           var it = q.shift(); cur = it; var u = it.u, done = false;
           var end = function () { if (done) return; done = true; oClear(it.t); if (cur === it) cur = null; gapping = true; oSet(function () { gapping = false; step(); }, GAP); };
           u.onend = end; u.onerror = end;
@@ -80,10 +81,11 @@
         window.__fbSay = function (text) {            // 연출 말: 맨 앞에 끼워 넣는다
           var u = new SpeechSynthesisUtterance(text); q.unshift({ u: u }); kick();
         };
+        window.__fbHold = function (ms) { holdUntil = Math.max(holdUntil, Date.now() + ms); };
         window.__fbPreview = function (v) {            // 보호자 화면에서 목소리 들어 보기
           setVoice(v); ss.cancel(); window.__fbSay("안녕! 꼬마 중장비 아카데미에 온 걸 환영해요. 우와, 정답이에요!");
         };
-        speechBusy = function () { return !!(cur || gapping || q.length || startT); };
+        speechBusy = function () { return !!(cur || gapping || q.length || startT || Date.now() < holdUntil); };
         // 정답 뒤 다음 문제로 넘어가는 게임의 타이머(1.6초)를, 말이 모두 끝난 뒤로 늦춘다
         window.setTimeout = function (fn, ms) {
           var rest = Array.prototype.slice.call(arguments, 2);
@@ -170,6 +172,32 @@
       for (var i = 0; i < els.length; i++) { var m = /^stage-(\d+)$/.exec(els[i].getAttribute("data-testid")); if (m) return "stage" + m[1]; }
       return null;
     };
+    // ---------- 효과음 (WebAudio로 만든 짧은 소리. 파일·저작권 문제 없음) ----------
+    var sfxOn = function () { try { return localStorage.getItem("fb.sfx") !== "off"; } catch (e) { return true; } };
+    var actx = null;
+    var tone = function (t0, freq, dur, type, vol) {
+      var o = actx.createOscillator(), g = actx.createGain();
+      o.type = type; o.frequency.value = freq; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    };
+    var playSfx = function (kind) {
+      try {
+        if (!sfxOn()) return 0;
+        var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return 0;
+        if (!actx) actx = new AC(); if (actx.resume) actx.resume();
+        var t = actx.currentTime + 0.02;
+        if (kind === "win") {            // 빵~빠라바~밤! 밝은 팡파르
+          [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(t + i * 0.11, f, 0.16, "triangle", 0.22); });
+          [1046.5, 1318.5, 1568].forEach(function (f) { tone(t + 0.52, f, 0.75, "triangle", 0.16); tone(t + 0.52, f / 2, 0.75, "sine", 0.1); });
+          [2093, 2637, 3136, 2637, 3136, 4186].forEach(function (f, i) { tone(t + 0.62 + i * 0.07, f, 0.12, "sine", 0.05); });   // 반짝반짝
+          return 1250;
+        }
+        tone(t, 523.25, 0.22, "sine", 0.12); tone(t + 0.2, 440, 0.32, "sine", 0.1);   // 부드럽게 내려오는 두 음 (다시 해 보자)
+        return 650;
+      } catch (e) { return 0; }
+    };
+
     // ---------- 정답/오답 연출 (게임 로직은 건드리지 않음) ----------
     var reactTimer = null;
     var react = function (el, right) {
@@ -182,6 +210,8 @@
         r.lastChild.textContent = msg;
         doc.body.appendChild(r);
         clearTimeout(reactTimer); reactTimer = setTimeout(function () { r.remove(); }, 2600);
+        var hold = playSfx(right ? "win" : "oops");
+        if (hold && window.__fbHold) window.__fbHold(hold);
         if (window.__fbSay) window.__fbSay(msg); else speak(msg);
         if (el && el.animate) {
           if (right) el.animate([{ transform: "scale(1)" }, { transform: "scale(1.4) rotate(-4deg)" }, { transform: "scale(1.25) rotate(3deg)" }, { transform: "scale(1.3)" }], { duration: 1200, easing: "ease-out", fill: "forwards" });
@@ -270,6 +300,10 @@
           vp.appendChild(b);
         });
         if (!TTS) { var nt = doc.createElement("p"); nt.className = "fb-note"; nt.textContent = "밝은 목소리 선택은 클로드 아티팩트에서 열었을 때 쓸 수 있어요. 지금은 기기 음성으로 읽어요."; vp.appendChild(nt); }
+        var sb = doc.createElement("button"); sb.type = "button"; sb.className = sfxOn() ? "" : "fb-alt";
+        sb.textContent = "효과음(빵빠레) " + (sfxOn() ? "켜짐 ✓" : "꺼짐");
+        sb.onclick = function () { try { localStorage.setItem("fb.sfx", sfxOn() ? "off" : "on"); } catch (e) {} if (sfxOn()) playSfx("win"); render(); };
+        vp.appendChild(sb);
         var showText = function () { var o = p.querySelector("#fb-out"); o.innerHTML = '<textarea readonly></textarea>'; var t = o.firstChild; t.value = fb.exportCSV(); t.focus(); t.select(); };
         p.querySelector("#fb-copy").onclick = showText;
         p.querySelector("#fb-clear").onclick = function () { if (confirm("평가 기록을 모두 지울까요?")) { fb.clear(); fb.newSession(); render(); } };
