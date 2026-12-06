@@ -51,7 +51,7 @@ s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건
 s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했습니다. 실제 후보표에 대한 실행 결과는 아직 없습니다.");
 // 5 B
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
-card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","설계 문서 3종을 주고 장비를 확인시킨 뒤, 3D 카툰풍 캐릭터 이미지 5종(순백 배경)을 생성",C.accent1);
+card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","설계 문서 3종을 주고 장비를 확인시킨 뒤, premium 3D cartoon(어린이 애니메이션풍, 작품명 미지정) 캐릭터 5종(흰 배경) 생성",C.accent1);
 card(s,.5,3.2,4.4,1.75,"6","Python 영상처리","임계값, flood fill, 연결 성분 라벨링, 그림자 처리로 흰 배경을 투명하게 만들어 WebP로 저장",C.accent1);
 s.addText("22~36KB",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.accent1,valign:"middle"}));
 s.addText("장비 그림 1장 (가공 후 WebP, 560px)",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));

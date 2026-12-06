@@ -30,3 +30,6 @@ High-resolution premium 3D cartoon construction equipment character for a presch
 Gemini 응답: 기획서의 어드벤처 맵 존(구역) 및 게임 미션(터파기, 길 만들기, 운반, 플랜트 인양, 정비 차고)과 맞물리도록 구성한 5가지 테마 배경입니다. 캐릭터들이 위에 배치될 수 있도록 중앙 시야를 넓게 확보하고 안전 펜스·콘 요소를 반영했습니다.
 
 ※ 장비 그림을 장비별로 따로 요청했는지는 기록 없음. 생성 결과 그림은 원본 파일로 함께 제출(사용자 제공).
+
+## 지정한 화풍 (프롬프트 문구 기준)
+"premium 3D cartoon", "child-friendly rounded proportions", "soft studio lighting", "consistent children's animated movie quality". 특정 작품·작가명은 지정하지 않음. 결과 그림은 둥근 형태와 매끈한 점토 같은 질감의 3D 렌더 애니메이션풍(그림을 보고 기술).
