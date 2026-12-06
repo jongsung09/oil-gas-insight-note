@@ -24,4 +24,9 @@
 ## 사용자가 Gemini에 입력한 이미지 프롬프트 (영문 원문)
 High-resolution premium 3D cartoon construction equipment character for a preschool educational mobile game, recognizable real machine category, child-friendly rounded proportions, clean polished surfaces, warm expressive personality without changing the machine's essential mechanical silhouette, bright construction colors, soft studio lighting, subtle shadow, centered full machine visible, crisp edges, isolated on pure white background, consistent children's animated movie quality, no people, no brand logo, no text, no watermark.
 
-※ 배경 5종의 요청 내용과 장비별 개별 요청 여부는 미기입. 아래 "원본 그림 10장"과 함께 제출.
+## 배경 요청 (사용자 제공)
+요청: "5개 정도 만들어 줘. 공사현장 배경으로 캐릭터들과 어울릴 수 있게 건설현장, 플랜트현장 등"
+
+Gemini 응답: 기획서의 어드벤처 맵 존(구역) 및 게임 미션(터파기, 길 만들기, 운반, 플랜트 인양, 정비 차고)과 맞물리도록 구성한 5가지 테마 배경입니다. 캐릭터들이 위에 배치될 수 있도록 중앙 시야를 넓게 확보하고 안전 펜스·콘 요소를 반영했습니다.
+
+※ 장비 그림을 장비별로 따로 요청했는지는 기록 없음. 생성 결과 그림은 원본 파일로 함께 제출(사용자 제공).

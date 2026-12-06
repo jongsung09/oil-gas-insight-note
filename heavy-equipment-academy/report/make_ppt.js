@@ -57,7 +57,7 @@ s.addText("22~36KB",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.acc
 s.addText("장비 그림 1장 (가공 후 WebP, 560px)",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
 s.addText("72~105KB",F({x:5.3,y:3.25,w:4.2,h:.8,fontSize:36,bold:true,color:C.accent2,valign:"middle"}));
 s.addText("배경 1장 (가공 후 WebP, 1600px)",F({x:5.3,y:4.1,w:4.2,h:.5,fontSize:14,color:C.text2}));
-s.addNotes("가공 중 발견해 보정한 문제 3가지: 굴착기 팔 사이의 닫힌 틈, 바닥 그림자, 크레인 갈고리가 함께 지워진 것. Gemini 프롬프트 원문은 보고서 부록 B에 기입합니다.");
+s.addNotes("가공 중 발견해 보정한 문제 3가지: 굴착기 팔 사이의 닫힌 틈, 바닥 그림자, 크레인 갈고리가 함께 지워진 것. Gemini 요청과 응답은 보고서 부록 B에 있습니다.");
 // 6 C
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("C. 구현·검증 (스텝 7~8)",{placeholder:"title"});
 s.addImage({path:"fig_game.png",x:.5,y:1.2,w:5.6,h:3.17,altText:"게임 화면 네 장",objectName:"게임 화면"});
@@ -125,6 +125,6 @@ s.addTable([[hd("장비"),hd("Gemini가 확인한 특징"),hd("아이 맞춤 역
  [tc("덤프트럭"),tc("들리는 적재함, 큰 바퀴"),tc("흙과 돌을 싣고 쏟아내요!")],
  [tc("이동식 크레인"),tc("긴 붐과 와이어 후크"),tc("무거운 짐을 번쩍 들어요!")]],
  {x:.5,y:1.75,w:9,colW:[1.9,3.5,3.6],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.5,valign:"middle"});
-s.addText("배경 5종의 요청 내용과 프롬프트 원문은 보고서 부록 B에 기입",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
-s.addNotes("Gemini 응답은 설계 문서의 장비 5종과 특징을 확인해 준 내용입니다. 이미지 프롬프트 원문은 보고서 부록 B에 있습니다.");
+s.addText("배경은 \"공사현장·플랜트 등 5개\"를 요청해 미션 5구역(터파기·길 만들기·운반·플랜트 인양·정비 차고) 테마로 생성",F({x:.5,y:4.95,w:9,h:.3,fontSize:12,color:C.accent5}));
+s.addNotes("Gemini 응답은 설계 문서의 장비 5종과 특징을 확인해 준 내용입니다. 이미지 프롬프트와 배경 요청은 보고서 부록 B에 있습니다.");
 pres.writeFile({fileName:"FINAL_PRESENTATION.pptx"}).then(()=>applyTheme("FINAL_PRESENTATION.pptx",THEME)).then(()=>console.log("ok"));
