@@ -213,6 +213,10 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
     // 1) 한국어 여성 음성·밝은 톤  2) 말이 겹치거나 끊기지 않도록 한 줄 세우기(문장 사이 쉼)
     // 3) 정답이면 축하 말 → 쉼 → 설명 순서, 다음 문제로 넘어가는 시점도 말이 끝난 뒤로 늦춘다.
     var GAP = 650, CHEER_MIN_MS = 1600;
+    var TTS = null, VOICES = ["airy", "glassy", "rounded", "buttery"], VOICE_LABEL = { airy: "가볍고 밝은 목소리", glassy: "맑고 또렷한 목소리", rounded: "부드럽고 둥근 목소리", buttery: "따뜻하고 매끄러운 목소리", device: "기기 기본 음성" };
+    var getVoice = function () { try { var v = localStorage.getItem("fb.voice"); if (v === "device" || VOICES.indexOf(v) >= 0) return v; } catch (e) {} return "airy"; };
+    var setVoice = function (v) { try { localStorage.setItem("fb.voice", v); } catch (e) {} };
+    try { if (window.claude && window.claude.use) window.claude.use("tts").then(function (t) { TTS = t || null; }, function () {}); } catch (e) {}
     var speechBusy = function () { return false; };
     (function () {
       try {
@@ -232,10 +236,26 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
           var end = function () { if (done) return; done = true; oClear(it.t); if (cur === it) cur = null; gapping = true; oSet(function () { gapping = false; step(); }, GAP); };
           u.onend = end; u.onerror = end;
           it.end = end;
-          try { u.lang = "ko-KR"; u.pitch = 1.35; u.rate = 0.95; u.volume = 1; } catch (e) {}
-          try { var v = pick(); if (v) u.voice = v; } catch (e) {}
-          it.t = oSet(end, Math.max(1500, String(u.text || "").length * 330) + 3000);   // 끝 신호가 안 오는 기기 대비
-          try { oSpeak(u); } catch (e) { end(); }
+          var browserSpeak = function () {
+            try { u.lang = "ko-KR"; u.pitch = 1.35; u.rate = 0.95; u.volume = 1; } catch (e) {}
+            try { var v = pick(); if (v) u.voice = v; } catch (e) {}
+            oClear(it.t); it.t = oSet(end, Math.max(1500, String(u.text || "").length * 330) + 3000);   // 끝 신호가 안 오는 기기 대비
+            try { oSpeak(u); } catch (e) { end(); }
+          };
+          var voiceName = getVoice();
+          if (TTS && voiceName !== "device") {                         // 밝은 합성 목소리(Claude 음성)
+            it.tts = true; it.t = oSet(end, 30000);
+            try {
+              TTS.speak(String(u.text || ""), { voice: voiceName, language: "ko", rate: 1.0 }).then(function () { end(); }, function (e) {
+                if (it.cancelled || done) return;
+                var c = e && e.code;
+                if (c === "not_granted" || c === "unavailable" || c === "capability_disabled" || c === "capability_removed") TTS = null;   // 쓸 수 없으면 기기 음성으로
+                it.tts = false; browserSpeak();
+              });
+              return;
+            } catch (e) { it.tts = false; }
+          }
+          browserSpeak();
         };
         var kick = function () { if (startT) return; startT = oSet(function () { startT = null; step(); }, 60); };   // 연출 말이 먼저 끼어들 틈
         ss.speak = function (u) {
@@ -250,11 +270,14 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
         ss.cancel = function () {
           q.length = 0; gapping = false;
           var it = cur; cur = null;
-          if (it) { it.u.onend = null; it.u.onerror = null; oClear(it.t); }
+          if (it) { it.cancelled = true; it.u.onend = null; it.u.onerror = null; oClear(it.t); if (it.tts && TTS) { try { TTS.stop(); } catch (e) {} } }
           try { oCancel(); } catch (e) {}
         };
         window.__fbSay = function (text) {            // 연출 말: 맨 앞에 끼워 넣는다
           var u = new SpeechSynthesisUtterance(text); q.unshift({ u: u }); kick();
+        };
+        window.__fbPreview = function (v) {            // 보호자 화면에서 목소리 들어 보기
+          setVoice(v); ss.cancel(); window.__fbSay("안녕! 꼬마 중장비 아카데미에 온 걸 환영해요. 우와, 정답이에요!");
         };
         speechBusy = function () { return !!(cur || gapping || q.length || startT); };
         // 정답 뒤 다음 문제로 넘어가는 게임의 타이머(1.6초)를, 말이 모두 끝난 뒤로 늦춘다
@@ -298,7 +321,8 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
       "#fb-panel{background:#fff;border:3px solid #2f6fde;border-radius:20px;padding:14px;margin-top:14px;font-size:16px}",
       "#fb-panel h2{font-size:20px;margin:0 0 8px}",
       "#fb-panel button{font:inherit;background:#2f6fde;color:#fff;border:0;border-radius:12px;padding:10px 14px;margin:4px 6px 4px 0;min-height:44px;cursor:pointer}",
-      "#fb-panel button.fb-danger{background:#8a93a6}",
+      "#fb-panel button.fb-danger,#fb-panel button.fb-alt{background:#8a93a6}",
+      "#fb-panel .fb-h3{font-size:16px;margin:10px 0 2px}",
       "#fb-panel textarea{width:100%;box-sizing:border-box;height:90px;font:12px monospace;border-radius:10px;border:2px solid #cfd8ee;padding:6px;margin-top:6px}",
       "#fb-panel table{border-collapse:collapse;margin:6px 0}#fb-panel td,#fb-panel th{border:1px solid #dde3f3;padding:4px 10px;text-align:center}",
       "#fb-panel .fb-note{font-size:13px;color:#5b6477;margin:6px 0 0}"
@@ -415,6 +439,7 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
           '<p>또 하고 싶어요: 예 ' + s.like[1] + ' / 아니요 ' + s.like[0] + '</p>' +
           '<div><button id="fb-csv" type="button">CSV 내려받기</button><button id="fb-copy" type="button">CSV 보기·복사</button><button id="fb-clear" type="button" class="fb-danger">기록 지우기</button></div>' +
           '<div id="fb-out"></div>' +
+          '<h3 class="fb-h3">읽어 주는 목소리</h3><div id="fb-voices"></div>' +
           '<p class="fb-note">이름·계정·기기 정보는 저장하지 않으며, 이 기기 안에만 보관됩니다. 분석 노트북에 CSV를 올리면 분포와 행동 지표를 볼 수 있어요.</p>';
         p.querySelector("#fb-csv").onclick = function () {
           var csv = fb.exportCSV(), msg = p.querySelector("#fb-out");
@@ -433,6 +458,14 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
             } else fallback();
           } catch (e) { fallback(); }
         };
+        var vp = p.querySelector("#fb-voices"), cur = getVoice();
+        (TTS ? VOICES.concat(["device"]) : ["device"]).forEach(function (v) {
+          var b = doc.createElement("button"); b.type = "button"; b.textContent = (v === cur ? "✓ " : "") + VOICE_LABEL[v] + " 들어보기";
+          b.className = v === cur ? "" : "fb-alt";
+          b.onclick = function () { if (window.__fbPreview) window.__fbPreview(v); render(); };
+          vp.appendChild(b);
+        });
+        if (!TTS) { var nt = doc.createElement("p"); nt.className = "fb-note"; nt.textContent = "밝은 목소리 선택은 클로드 아티팩트에서 열었을 때 쓸 수 있어요. 지금은 기기 음성으로 읽어요."; vp.appendChild(nt); }
         var showText = function () { var o = p.querySelector("#fb-out"); o.innerHTML = '<textarea readonly></textarea>'; var t = o.firstChild; t.value = fb.exportCSV(); t.focus(); t.select(); };
         p.querySelector("#fb-copy").onclick = showText;
         p.querySelector("#fb-clear").onclick = function () { if (confirm("평가 기록을 모두 지울까요?")) { fb.clear(); fb.newSession(); render(); } };
