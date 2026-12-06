@@ -14,16 +14,27 @@ import argparse, csv, collections, io, sys
 KEYS = {"license": ("license", "라이선스"), "view": ("view", "angle", "시점"), "url": ("url", "주소", "링크")}
 
 
+def _is_header(cells):
+    low = " ".join(c.lower() for c in cells)
+    return any(k in low for k in KEYS["license"]) and any(k in low for k in KEYS["url"])
+
+
 def load_rows(path):
+    """CSV 또는 XLSX(첫 시트)에서 머리글 행을 찾아 읽는다. 제목·설명 줄이 위에 있어도 된다."""
     if path.lower().endswith((".xlsx", ".xlsm")):
         import openpyxl
-        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
-        it = ws.iter_rows(values_only=True)
-        head = [str(h or "").strip() for h in next(it)]
-        return head, [dict(zip(head, ["" if v is None else str(v).strip() for v in r])) for r in it if any(v not in (None, "") for v in r)]
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        rd = csv.DictReader(f)
-        return rd.fieldnames, [{k: (v or "").strip() for k, v in r.items()} for r in rd]
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0]
+        grid = [["" if v is None else str(v).strip() for v in r] for r in ws.iter_rows(values_only=True)]
+    else:
+        with open(path, encoding="utf-8-sig", newline="") as f:
+            grid = [[c.strip() for c in r] for r in csv.reader(f)]
+    h = next((i for i, r in enumerate(grid) if _is_header(r)), None)
+    if h is None:
+        raise SystemExit("머리글 행(라이선스·주소 열)을 찾지 못했다.")
+    head = grid[h]
+    lic = find_col(head, KEYS["license"])
+    rows = [dict(zip(head, r)) for r in grid[h + 1:] if lic and dict(zip(head, r)).get(lic)]  # 번호만 있는 빈 줄 제외
+    return head, rows
 
 
 def find_col(head, names):
