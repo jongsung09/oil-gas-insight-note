@@ -44,18 +44,18 @@ s.addNotes("프로포절의 6스텝을 10스텝으로 확장했습니다. 비슷
 // 4 A
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("A. 기획·자료 수집 (스텝 1~4)",{placeholder:"title"});
 const cw=2.1,gp=.2;
-[["1","Whimsical","기능·화면 아이디어를 구성도로 정리"],["2","Genspark","수업의 데이터 수집 기법으로 사진 후보 검색"],["3","직접 확인 + Claude","못 찾은 항목을 보완하고 함께 검토"],["4","Python 점검 코드","라이선스·중복 점검 노트북 작성"]].forEach((a,i)=>card(s,.5+i*(cw+gp),1.25,cw,2.0,a[0],a[1],a[2],[C.accent2,C.accent2,C.accent2,C.accent5][i]));
+[["1","Whimsical","기능·화면 아이디어를 구성도로 정리"],["2","Genspark","사진 후보 검색과 게임 설계 문서 3종 작성"],["3","직접 확인 + Claude","못 찾은 항목을 보완하고 함께 검토"],["4","Python 점검 코드","라이선스·중복 점검 노트북 작성"]].forEach((a,i)=>card(s,.5+i*(cw+gp),1.25,cw,2.0,a[0],a[1],a[2],[C.accent2,C.accent2,C.accent2,C.accent5][i]));
 s.addShape(pres.ShapeType.roundRect,{x:.5,y:3.5,w:9,h:1.45,fill:{color:C.text1},line:{color:C.text1},rectRadius:.1,objectName:"발견 상자"});
 s.addText("18건",F({x:.75,y:3.6,w:1.7,h:1.25,fontSize:40,bold:true,color:C.accent4,valign:"middle",align:"center"}));
 s.addText([{text:"굴착기 사진 후보 (모두 Wikimedia Commons, NC·ND 0건)",options:{bold:true,breakLine:true}},{text:"에이전트 요약은 확보 40장이라 했지만 실제 표는 18행이었습니다. 그래서 요약이 아니라 표를 직접 집계했습니다."}],F({x:2.6,y:3.65,w:6.7,h:1.15,fontSize:14,color:C.background1,valign:"middle"}));
 s.addNotes("스텝 4는 코드를 작성하고 가짜 응답으로만 시험했습니다. 실제 후보표에 대한 실행 결과는 아직 없습니다.");
 // 5 B
 s=pres.addSlide({masterName:"CONTENT"}); s.addText("B. 생성·가공 (스텝 5~6)",{placeholder:"title"});
-card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","장비 5종(굴착기, 불도저, 휠로더, 덤프트럭, 이동식 크레인)과 배경 5종을 단순한 만화풍으로 생성",C.accent1);
+card(s,.5,1.25,4.4,1.75,"5","Gemini 이미지 생성","설계 문서의 마스터 프롬프트(3D 카툰풍, 순백 배경)로 장비 5종과 배경 5종 생성",C.accent1);
 card(s,.5,3.2,4.4,1.75,"6","Python 영상처리","임계값, flood fill, 연결 성분 라벨링, 그림자 처리로 흰 배경을 투명하게 만들어 WebP로 저장",C.accent1);
 s.addText("약 99%",F({x:5.3,y:1.3,w:4.2,h:1.0,fontSize:54,bold:true,color:C.accent1,valign:"middle"}));
-s.addText("장비 그림 용량 감소: 약 3.4~4.4MB에서 26~43KB로",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
-s.addText("66~100KB",F({x:5.3,y:3.25,w:4.2,h:.8,fontSize:36,bold:true,color:C.accent2,valign:"middle"}));
+s.addText("장비 그림 용량 감소: 약 3.4~4.4MB에서 22~36KB로",F({x:5.3,y:2.35,w:4.2,h:.7,fontSize:14,color:C.text2}));
+s.addText("72~105KB",F({x:5.3,y:3.25,w:4.2,h:.8,fontSize:36,bold:true,color:C.accent2,valign:"middle"}));
 s.addText("배경 1장 (원본 약 6.1~6.7MB, 1600px)",F({x:5.3,y:4.1,w:4.2,h:.5,fontSize:14,color:C.text2}));
 s.addNotes("가공 중 발견해 보정한 문제 3가지: 굴착기 팔 사이의 닫힌 틈, 바닥 그림자, 크레인 갈고리가 함께 지워진 것. Gemini 프롬프트 원문은 보고서 부록 B에 기입합니다.");
 // 6 C
@@ -63,7 +63,7 @@ s=pres.addSlide({masterName:"CONTENT"}); s.addText("C. 구현·검증 (스텝 7~
 s.addImage({path:"fig_game.png",x:.5,y:1.2,w:5.6,h:3.17,altText:"게임 화면 네 장",objectName:"게임 화면"});
 s.addText("문제 · 정답 연출 · 단계 후 평가 · 보호자 화면",F({x:.5,y:4.45,w:5.6,h:.3,fontSize:12,color:C.accent5}));
 s.addText([
- {text:"Claude Code로 Vite·React·TypeScript 웹 게임 구현",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
+ {text:"설계 문서 3종을 입력으로 Claude Code가 Vite·React·TypeScript 웹 게임 구현",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
  {text:"이름 → 역할 → 현장 미션 → 그림자 → 안전 → 최종 도전",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
  {text:"틀려도 감점 없이 다시 시도, 보호자 화면은 2초 길게 눌러 열림",options:{bullet:true,breakLine:true,paraSpaceAfter:8}},
  {text:"단위 시험 48개, 화면 시험 108개 통과 (이전 환경 실행)",options:{bullet:true}}],F({x:6.4,y:1.25,w:3.1,h:3.6,fontSize:14,color:C.text2}));
@@ -99,7 +99,7 @@ s.addText([
  {text:"평가 기능은 기반과 도구까지, 해석은 실제 데이터 이후",options:{bullet:true}}],F({x:.5,y:1.25,w:4.6,h:3.7,fontSize:14,color:C.text2}));
 s.addTable([[hd("도구"),hd("쓴 곳"),hd("스텝")],
  [tc("Whimsical"),tc("기능 구성도"),tc("1")],
- [tc("Genspark"),tc("사진 후보 검색"),tc("2")],
+ [tc("Genspark"),tc("사진 후보 검색, 설계 문서 작성"),tc("2")],
  [tc("Gemini"),tc("장비·배경 생성"),tc("5")],
  [tc("Claude / Claude Code"),tc("검토, 코드, 게임, 시험, 평가 기능"),tc("3, 4, 6~10")]],
  {x:5.4,y:1.3,w:4.1,colW:[1.5,1.9,.7],border:{type:"solid",pt:.75,color:"D5DAE5"},rowH:.55,valign:"middle"});
