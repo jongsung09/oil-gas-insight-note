@@ -6,7 +6,7 @@
 | 단계 | 폴더 | 코드 | 데이터 | 상태 |
 |---|---|---|---|---|
 | 1 Whimsical | `01_whimsical` | – | 구성도 캡처 | 포함 (원본 링크는 사용자 제공) |
-| 2 Genspark | `02_genspark` | `aggregate_candidates.py` | 설계 문서 3종 | 코드·문서 포함, 가짜 표로만 시험 / **후보표 xlsx·프롬프트는 사용자 제공** |
+| 2 Genspark | `02_genspark` | `aggregate_candidates.py` | 설계 문서 3종 | 코드·문서 포함, 가짜 표로만 시험 / **후보표 엑셀은 내려받지 못해 없음(사용자 진술)** |
 | 3 직접 확인 + Claude | `03_직접확인` | `reconcile_summary.py` | – | 코드 포함, 가짜 표로만 시험 / **확인 기록은 사용자 제공** |
 | 4 점검 코드 | `04_점검코드` | 노트북 01·02 | – | **사용자 제공** |
 | 5 Gemini | `05_gemini` | `check_originals.py` | 요청·응답 기록, 배경 원본 사본 6장 | 포함 / **장비 원본 5장은 사용자 제공** |
@@ -27,7 +27,7 @@ python3 run_all.py        # 필요: Python 3.9+, pillow, numpy, scipy, pandas (n
 | 장비 22~36KB, 배경 72~105KB | `06_영상처리/verify_outputs.py` 가 결과 WebP를 직접 측정 | 재현됨 |
 | 평가·분석 시험 JS 15, Python 8 | `09_평가분석/test`, `run_all.py` | 재현됨 |
 | 브라우저 시험 7, 오프라인 실사용 | `08_시험기록` 로그·CSV | 기록만 포함(헤드리스 크롬, 재실행은 `submission/08_평가분석_키트`) |
-| 굴착기 후보 18건, NC·ND 0건, 40장 vs 18행 | `02_genspark/aggregate_candidates.py` + 후보표 | **후보표를 받으면 재현 가능, 지금은 미확인** |
+| 굴착기 후보 18건, NC·ND 0건, 40장 vs 18행 | `02_genspark/aggregate_candidates.py` + 후보표 | **엑셀이 없어 이 묶음에서는 재현 불가. 표 내용을 CSV로 옮기면 재현 가능** |
 | 설계 문서 3종 → 장비·미술 방향 | `02_genspark/설계문서_3종`, `05_gemini/Gemini_요청과_응답.md` | 포함 |
 
 ## 정직한 한계
