@@ -214,7 +214,9 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
     // 3) 정답이면 축하 말 → 쉼 → 설명 순서, 다음 문제로 넘어가는 시점도 말이 끝난 뒤로 늦춘다.
     var GAP = 650, CHEER_MIN_MS = 1600;
     var TTS = null, VOICES = ["airy", "glassy", "rounded", "buttery"], VOICE_LABEL = { airy: "가볍고 밝은 목소리", glassy: "맑고 또렷한 목소리", rounded: "부드럽고 둥근 목소리", buttery: "따뜻하고 매끄러운 목소리", device: "기기 기본 음성" };
-    var getVoice = function () { try { var v = localStorage.getItem("fb.voice"); if (v === "device" || VOICES.indexOf(v) >= 0) return v; } catch (e) {} return "airy"; };
+    // 기기 음성 선택: "dev:<voiceURI>"(이 기기의 한국어 목소리 하나), "tone:<이름>"(기본 목소리에 높낮이·속도만 바꾼 것)
+    var TONES = { high: { label: "아주 밝고 높은 목소리", pitch: 1.6, rate: 1.0 }, bright: { label: "밝은 목소리", pitch: 1.35, rate: 0.95 }, calm: { label: "차분한 보통 목소리", pitch: 1.0, rate: 0.95 }, deep: { label: "낮고 느린 목소리", pitch: 0.75, rate: 0.85 } };
+    var getVoice = function () { try { var v = localStorage.getItem("fb.voice"); if (v === "device" || VOICES.indexOf(v) >= 0 || /^dev:./.test(v) || (/^tone:/.test(v) && TONES[v.slice(5)])) return v; } catch (e) {} return "airy"; };
     var setVoice = function (v) { try { localStorage.setItem("fb.voice", v); } catch (e) {} };
     try { if (window.claude && window.claude.use) window.claude.use("tts").then(function (t) { TTS = t || null; }, function () {}); } catch (e) {}
     var speechBusy = function () { return false; };
@@ -238,8 +240,10 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
           u.onend = end; u.onerror = end;
           it.end = end;
           var browserSpeak = function () {
-            try { u.lang = "ko-KR"; u.pitch = 1.35; u.rate = 0.95; u.volume = 1; } catch (e) {}
-            try { var v = pick(); if (v) u.voice = v; } catch (e) {}
+            var vn = getVoice(), tone = /^tone:/.test(vn) ? TONES[vn.slice(5)] : null, dev = null;
+            if (/^dev:/.test(vn)) { try { dev = (ss.getVoices() || []).filter(function (x) { return x.voiceURI === vn.slice(4) || x.name === vn.slice(4); })[0] || null; } catch (e) {} }
+            try { u.lang = "ko-KR"; u.pitch = tone ? tone.pitch : dev ? 1.1 : 1.35; u.rate = tone ? tone.rate : 0.95; u.volume = 1; } catch (e) {}
+            try { var v = dev || pick(); if (v) u.voice = v; } catch (e) {}
             oClear(it.t); it.t = oSet(end, Math.max(1500, String(u.text || "").length * 330) + 3000);   // 끝 신호가 안 오는 기기 대비
             try { oSpeak(u); } catch (e) { end(); }
           };
@@ -278,6 +282,7 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
           var u = new SpeechSynthesisUtterance(text); q.unshift({ u: u }); kick();
         };
         window.__fbHold = function (ms) { holdUntil = Math.max(holdUntil, Date.now() + ms); };
+        window.__fbKoVoices = function () { try { return (ss.getVoices() || []).filter(function (x) { return /^ko([-_]|$)/i.test(x.lang || ""); }); } catch (e) { return []; } };
         window.__fbPreview = function (v) {            // 보호자 화면에서 목소리 들어 보기
           setVoice(v); ss.cancel(); window.__fbSay("안녕! 꼬마 중장비 아카데미에 온 걸 환영해요. 우와, 정답이에요!");
         };
@@ -499,13 +504,22 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
           } catch (e) { fallback(); }
         };
         var vp = p.querySelector("#fb-voices"), cur = getVoice();
-        (TTS ? VOICES.concat(["device"]) : ["device"]).forEach(function (v) {
-          var b = doc.createElement("button"); b.type = "button"; b.textContent = (v === cur ? "✓ " : "") + VOICE_LABEL[v] + " 들어보기";
-          b.className = v === cur ? "" : "fb-alt";
-          b.onclick = function () { if (window.__fbPreview) window.__fbPreview(v); render(); };
+        var addVoiceBtn = function (id, label) {
+          var b = doc.createElement("button"); b.type = "button"; b.textContent = (id === cur ? "✓ " : "") + label + " 들어보기";
+          b.className = id === cur ? "" : "fb-alt"; b.setAttribute("data-voice", id);
+          b.onclick = function () { if (window.__fbPreview) window.__fbPreview(id); render(); };
           vp.appendChild(b);
-        });
-        if (!TTS) { var nt = doc.createElement("p"); nt.className = "fb-note"; nt.textContent = "밝은 목소리 선택은 클로드 아티팩트에서 열었을 때 쓸 수 있어요. 지금은 기기 음성으로 읽어요."; vp.appendChild(nt); }
+        };
+        if (TTS) VOICES.forEach(function (v) { addVoiceBtn(v, VOICE_LABEL[v]); });
+        addVoiceBtn("device", VOICE_LABEL.device);
+        if (!TTS) {   // 단독 HTML: 이 기기에 있는 한국어 목소리와 높낮이 4가지를 고를 수 있게 한다
+          Object.keys(TONES).forEach(function (k) { addVoiceBtn("tone:" + k, TONES[k].label); });
+          var kov = window.__fbKoVoices ? window.__fbKoVoices() : [];
+          kov.forEach(function (x) { addVoiceBtn("dev:" + (x.voiceURI || x.name), x.name); });
+          var nt = doc.createElement("p"); nt.className = "fb-note";
+          nt.textContent = kov.length ? "이 기기에서 찾은 한국어 목소리 " + kov.length + "개와 높낮이 4가지를 고를 수 있어요." : "이 기기에서 한국어 목소리를 찾지 못했어요. 높낮이 4가지만 고를 수 있어요. 목소리 종류는 기기·브라우저 설정에서 한국어 음성을 추가하면 늘어나요.";
+          vp.appendChild(nt);
+        }
         var sb = doc.createElement("button"); sb.type = "button"; sb.className = sfxOn() ? "" : "fb-alt";
         sb.textContent = "효과음(빵빠레) " + (sfxOn() ? "켜짐 ✓" : "꺼짐");
         sb.onclick = function () { try { localStorage.setItem("fb.sfx", sfxOn() ? "off" : "on"); } catch (e) {} if (sfxOn()) playSfx("win"); render(); };
@@ -533,6 +547,7 @@ function downloadText(doc, filename, text, mime = "text/csv;charset=utf-8") {
       });
       if (!pending) { pending = true; setTimeout(function () { pending = false; try { scan(); } catch (e) {} }, 60); }
     });
+    try { if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener("voiceschanged", function () { try { var pn = doc.getElementById("fb-panel"); if (pn) { pn.remove(); scan(); } } catch (e) {} }); } catch (e) {}
     mo.observe(doc.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
     doc.addEventListener("visibilitychange", function () { if (doc.visibilityState === "hidden") fb.endSession("close"); });
     scan();
